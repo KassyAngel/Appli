@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import ProgressBar from '@/components/ProgressBar';
+import MysticalSelect from '@/components/MysticalSelect';
+import MysticalButton from '@/components/MysticalButton';
+import { getZodiacSign } from '@/data/oracleData';
+
+interface DatePageProps {
+  onNext: (birthDate: string, zodiacSign?: any) => void;
+  onBack: () => void;
+}
+
+export default function DatePage({ onNext, onBack }: DatePageProps) {
+  const [day, setDay] = useState('');
+  const [month, setMonth] = useState('');
+  const [year, setYear] = useState('');
+
+  // Generate options
+  const dayOptions = Array.from({ length: 31 }, (_, i) => ({
+    value: (i + 1).toString(),
+    label: (i + 1).toString().padStart(2, '0')
+  }));
+
+  const monthOptions = [
+    { value: '1', label: 'Janvier' },
+    { value: '2', label: 'Février' },
+    { value: '3', label: 'Mars' },
+    { value: '4', label: 'Avril' },
+    { value: '5', label: 'Mai' },
+    { value: '6', label: 'Juin' },
+    { value: '7', label: 'Juillet' },
+    { value: '8', label: 'Août' },
+    { value: '9', label: 'Septembre' },
+    { value: '10', label: 'Octobre' },
+    { value: '11', label: 'Novembre' },
+    { value: '12', label: 'Décembre' }
+  ];
+
+  const currentYear = new Date().getFullYear();
+  const yearOptions = Array.from({ length: 100 }, (_, i) => ({
+    value: (currentYear - i).toString(),
+    label: (currentYear - i).toString()
+  }));
+
+  const zodiacSign = day && month ? getZodiacSign(parseInt(month), parseInt(day)) : undefined;
+
+  const handleNext = () => {
+    if (day && month && year) {
+      const birthDate = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+      console.log('Birth date submitted:', birthDate, 'Zodiac:', zodiacSign);
+      onNext(birthDate, zodiacSign);
+    }
+  };
+
+  const isComplete = day && month && year;
+
+  return (
+    <div className="intro-page active flex flex-col justify-center items-center min-h-[80vh] text-center max-w-2xl w-full mx-auto">
+      <ProgressBar progress={66} />
+      
+      <h1 className="mystical-title text-4xl md:text-5xl font-bold font-serif mb-8">
+        Date de naissance
+      </h1>
+      
+      {zodiacSign && (
+        <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#ff6b9d] to-[#ffd700] flex items-center justify-center text-5xl mb-6 shadow-lg shadow-[#ffd700]/30">
+          {zodiacSign.symbol}
+        </div>
+      )}
+      
+      <p className="text-[#b19cd9] text-xl mb-12 leading-relaxed">
+        Entrez votre date de naissance pour déterminer votre horoscope
+      </p>
+      
+      <div className="flex justify-center gap-4 flex-wrap mb-10">
+        <MysticalSelect
+          placeholder="Jour"
+          value={day}
+          onChange={setDay}
+          options={dayOptions}
+          data-testid="select-day"
+        />
+        <MysticalSelect
+          placeholder="Mois"
+          value={month}
+          onChange={setMonth}
+          options={monthOptions}
+          data-testid="select-month"
+        />
+        <MysticalSelect
+          placeholder="Année"
+          value={year}
+          onChange={setYear}
+          options={yearOptions}
+          data-testid="select-year"
+        />
+      </div>
+      
+      <div className="flex gap-5 flex-wrap justify-center">
+        <MysticalButton variant="secondary" onClick={onBack}>
+          ← RETOUR
+        </MysticalButton>
+        <MysticalButton onClick={handleNext} disabled={!isComplete}>
+          SUIVANT
+        </MysticalButton>
+      </div>
+    </div>
+  );
+}

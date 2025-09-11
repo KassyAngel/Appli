@@ -44,10 +44,15 @@ export default function HoroscopePage({ user, onBack, onHome }: HoroscopePagePro
   const englishSign = user.zodiacSign ? signMapping[user.zodiacSign.name] : 'aries';
 
   // Récupérer l'horoscope du jour
-  const { data: horoscope, isLoading, error } = useQuery<HoroscopeData>({
+  const { data: horoscope, isLoading, error, refetch } = useQuery<HoroscopeData>({
     queryKey: ['/api/horoscope', englishSign],
     enabled: !!user.zodiacSign,
   });
+
+  // Fonction pour réessayer la requête
+  const handleRetry = async () => {
+    await refetch();
+  };
 
   useEffect(() => {
     if (horoscope) {
@@ -67,19 +72,19 @@ export default function HoroscopePage({ user, onBack, onHome }: HoroscopePagePro
     
     return `Salut ${user.name} ! Voici ton horoscope du jour en tant que ${user.zodiacSign.name} ${user.zodiacSign.symbol}
 
-✨ **Prévisions du jour** :
+Prévisions du jour :
 ${horoscope.description}
 
-🌟 **Ton humeur aujourd'hui** : ${horoscope.mood}
+Ton humeur aujourd'hui : ${horoscope.mood}
 Cette énergie va t'accompagner toute la journée. Profite-en pour faire les choses qui te font du bien !
 
-🍀 **Tes atouts du jour** :
-• Chiffre porte-bonheur : **${horoscope.luckyNumber}**
-• Couleur porte-bonheur : **${horoscope.luckyColor}**
+Tes atouts du jour :
+• Chiffre porte-bonheur : ${horoscope.luckyNumber}
+• Couleur porte-bonheur : ${horoscope.luckyColor}
 
-💫 **Compatibilité** : Tu t'entendras particulièrement bien avec les signes **${horoscope.compatibility}** aujourd'hui. C'est le moment idéal pour renforcer tes relations !
+Compatibilité : Tu t'entendras particulièrement bien avec les signes ${horoscope.compatibility} aujourd'hui. C'est le moment idéal pour renforcer tes relations !
 
-${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette belle énergie qui attire les bonnes choses. Fais confiance aux astres et à ton intuition aujourd'hui ! 🌙✨`;
+${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette belle énergie qui attire les bonnes choses. Fais confiance aux astres et à ton intuition aujourd'hui !`;
   };
 
   if (!user.zodiacSign) {
@@ -131,7 +136,7 @@ ${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette bel
           <p className="text-[#ff6b6b] text-lg mb-4">
             Désolé, impossible de récupérer votre horoscope du jour.
           </p>
-          <MysticalButton onClick={() => window.location.reload()}>
+          <MysticalButton onClick={handleRetry} data-testid="button-réessayer">
             Réessayer
           </MysticalButton>
         </div>
@@ -147,11 +152,11 @@ ${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette bel
 
       <div className="horoscope-controls text-center mt-10">
         <div className="flex gap-4 justify-center flex-wrap">
-          <MysticalButton variant="secondary" onClick={onBack}>
-            ← Nouvelle consultation
+          <MysticalButton variant="secondary" onClick={onBack} data-testid="button-new-consultation">
+            Nouvelle consultation
           </MysticalButton>
-          <MysticalButton onClick={onHome}>
-            🏠 Accueil
+          <MysticalButton onClick={onHome} data-testid="button-home">
+            Accueil
           </MysticalButton>
         </div>
       </div>

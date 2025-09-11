@@ -1,6 +1,34 @@
 import { OracleData, ZodiacSign } from '@shared/schema';
 
 export const oracleData: Record<string, OracleData> = {
+  daily: {
+    title: 'Tirage du Jour',
+    description: 'Une carte pour vous guider et vous inspirer aujourd\'hui',
+    cards: [
+      { name: 'Nouveau Départ', meaning: 'Aujourd\'hui est parfait pour commencer quelque chose de nouveau. Lancez-vous !' },
+      { name: 'Patience', meaning: 'Prenez votre temps aujourd\'hui. La patience sera votre meilleur allié.' },
+      { name: 'Créativité', meaning: 'Laissez votre créativité s\'exprimer. C\'est le moment d\'être inventif !' },
+      { name: 'Amour', meaning: 'Montrez de l\'amour à vos proches. Ils en ont besoin aujourd\'hui.' },
+      { name: 'Courage', meaning: 'Soyez courageux face aux défis. Vous avez la force nécessaire.' },
+      { name: 'Intuition', meaning: 'Écoutez votre voix intérieure. Elle vous guidera vers la bonne décision.' },
+      { name: 'Gratitude', meaning: 'Prenez un moment pour apprécier ce que vous avez. C\'est précieux.' },
+      { name: 'Communication', meaning: 'Exprimez-vous clairement aujourd\'hui. Vos mots ont du pouvoir.' },
+      { name: 'Équilibre', meaning: 'Trouvez l\'harmonie entre travail et détente. Votre bien-être compte.' },
+      { name: 'Confiance', meaning: 'Ayez confiance en vous. Vous êtes capable de grandes choses.' },
+      { name: 'Lâcher-prise', meaning: 'Relâchez ce qui vous pèse. Libérez-vous de ce qui ne vous sert plus.' },
+      { name: 'Joie', meaning: 'Cherchez la joie dans les petites choses. Elle est partout autour de vous.' },
+      { name: 'Sagesse', meaning: 'Réfléchissez avant d\'agir. Votre sagesse vous évitera des erreurs.' },
+      { name: 'Transformation', meaning: 'Acceptez les changements qui arrivent. Ils vous mènent vers le mieux.' },
+      { name: 'Abondance', meaning: 'Vous avez tout ce qu\'il faut pour réussir. Croyez en votre potentiel.' },
+      { name: 'Paix', meaning: 'Cultivez la sérénité intérieure. Elle vous apportera la clarté.' },
+      { name: 'Force', meaning: 'Puisez dans votre force intérieure. Elle est plus grande que vous le pensez.' },
+      { name: 'Pardon', meaning: 'Pardonnez-vous et pardonnez aux autres. C\'est libérateur.' },
+      { name: 'Espoir', meaning: 'Gardez espoir même dans les moments difficiles. Le soleil reviendra.' },
+      { name: 'Action', meaning: 'C\'est le moment d\'agir ! Ne remettez plus à demain.' },
+      { name: 'Compassion', meaning: 'Soyez bienveillant envers vous-même et les autres aujourd\'hui.' },
+      { name: 'Inspiration', meaning: 'Laissez-vous inspirer par ce qui vous entoure. L\'inspiration est partout.' }
+    ]
+  },
   tarot: {
     title: 'Tarot de Marseille',
     description: 'Les 22 arcanes majeurs révèlent les grands événements de votre vie',

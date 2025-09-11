@@ -20,6 +20,12 @@ export default function OracleSelection({ user, onOracleSelect, onBack }: Oracle
       icon: '☀️'
     },
     {
+      id: 'horoscope',
+      title: 'Horoscope du Jour',
+      description: 'Découvrez ce que les astres vous réservent aujourd\'hui selon votre signe',
+      icon: '♈'
+    },
+    {
       id: 'tarot',
       title: 'Tarot de Marseille',
       description: 'Les 22 arcanes majeurs révèlent les grands événements de votre vie',

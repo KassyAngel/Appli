@@ -1,0 +1,160 @@
+import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import MysticalButton from '@/components/MysticalButton';
+import SummaryCard from '@/components/SummaryCard';
+import { UserSession } from '@shared/schema';
+
+interface HoroscopePageProps {
+  user: UserSession;
+  onBack: () => void;
+  onHome: () => void;
+}
+
+interface HoroscopeData {
+  sign: string;
+  date: string;
+  description: string;
+  mood: string;
+  luckyNumber: string;
+  luckyColor: string;
+  compatibility: string;
+  currentDate: string;
+}
+
+// Mapping des signes français vers les noms anglais pour l'API
+const signMapping: Record<string, string> = {
+  'Bélier': 'aries',
+  'Taureau': 'taurus', 
+  'Gémeaux': 'gemini',
+  'Cancer': 'cancer',
+  'Lion': 'leo',
+  'Vierge': 'virgo',
+  'Balance': 'libra',
+  'Scorpion': 'scorpio',
+  'Sagittaire': 'sagittarius',
+  'Capricorne': 'capricorn',
+  'Verseau': 'aquarius',
+  'Poissons': 'pisces'
+};
+
+export default function HoroscopePage({ user, onBack, onHome }: HoroscopePageProps) {
+  const [showInterpretation, setShowInterpretation] = useState(false);
+
+  // Obtenir le signe en anglais pour l'API
+  const englishSign = user.zodiacSign ? signMapping[user.zodiacSign.name] : 'aries';
+
+  // Récupérer l'horoscope du jour
+  const { data: horoscope, isLoading, error } = useQuery<HoroscopeData>({
+    queryKey: ['/api/horoscope', englishSign],
+    enabled: !!user.zodiacSign,
+  });
+
+  useEffect(() => {
+    if (horoscope) {
+      // Afficher l'interprétation après 1 seconde
+      const timer = setTimeout(() => {
+        setShowInterpretation(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [horoscope]);
+
+  // Générer l'interprétation personnalisée
+  const generateInterpretation = (): string => {
+    if (!horoscope || !user.zodiacSign) return '';
+
+    const genderText = user.gender === 'femme' ? 'Ma chère' : user.gender === 'homme' ? 'Mon cher' : 'Chère âme';
+    
+    return `Salut ${user.name} ! Voici ton horoscope du jour en tant que ${user.zodiacSign.name} ${user.zodiacSign.symbol}
+
+✨ **Prévisions du jour** :
+${horoscope.description}
+
+🌟 **Ton humeur aujourd'hui** : ${horoscope.mood}
+Cette énergie va t'accompagner toute la journée. Profite-en pour faire les choses qui te font du bien !
+
+🍀 **Tes atouts du jour** :
+• Chiffre porte-bonheur : **${horoscope.luckyNumber}**
+• Couleur porte-bonheur : **${horoscope.luckyColor}**
+
+💫 **Compatibilité** : Tu t'entendras particulièrement bien avec les signes **${horoscope.compatibility}** aujourd'hui. C'est le moment idéal pour renforcer tes relations !
+
+${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette belle énergie qui attire les bonnes choses. Fais confiance aux astres et à ton intuition aujourd'hui ! 🌙✨`;
+  };
+
+  if (!user.zodiacSign) {
+    return (
+      <div className="horoscope-page min-h-screen p-5 text-center">
+        <h1 className="mystical-title text-3xl md:text-5xl font-bold font-serif mb-8">
+          Horoscope du Jour
+        </h1>
+        <p className="text-[#b19cd9] text-lg mb-8">
+          Désolé, nous avons besoin de votre signe astrologique pour afficher votre horoscope.
+        </p>
+        <MysticalButton onClick={onBack}>
+          ← Retour
+        </MysticalButton>
+      </div>
+    );
+  }
+
+  return (
+    <div className="horoscope-page min-h-screen p-5">
+      <div className="horoscope-header text-center mb-12">
+        <h1 className="mystical-title text-3xl md:text-5xl font-bold font-serif mb-4">
+          Horoscope du Jour
+        </h1>
+        <div className="text-center mb-8">
+          <div className="text-6xl mb-4">{user.zodiacSign.symbol}</div>
+          <h2 className="text-[#ffd700] text-2xl md:text-3xl font-bold font-serif">
+            {user.zodiacSign.name}
+          </h2>
+          <p className="text-[#b19cd9] text-lg italic">
+            {horoscope?.date}
+          </p>
+        </div>
+      </div>
+
+      {isLoading && (
+        <div className="text-center">
+          <div className="mystical-loader mb-4">
+            <div className="stars-spinner"></div>
+          </div>
+          <p className="text-[#b19cd9] text-lg">
+            Les astres révèlent vos prédictions...
+          </p>
+        </div>
+      )}
+
+      {error && (
+        <div className="text-center mb-8">
+          <p className="text-[#ff6b6b] text-lg mb-4">
+            Désolé, impossible de récupérer votre horoscope du jour.
+          </p>
+          <MysticalButton onClick={() => window.location.reload()}>
+            Réessayer
+          </MysticalButton>
+        </div>
+      )}
+
+      {horoscope && (
+        <SummaryCard
+          title="Vos Prédictions Astrales"
+          content={generateInterpretation()}
+          isVisible={showInterpretation}
+        />
+      )}
+
+      <div className="horoscope-controls text-center mt-10">
+        <div className="flex gap-4 justify-center flex-wrap">
+          <MysticalButton variant="secondary" onClick={onBack}>
+            ← Nouvelle consultation
+          </MysticalButton>
+          <MysticalButton onClick={onHome}>
+            🏠 Accueil
+          </MysticalButton>
+        </div>
+      </div>
+    </div>
+  );
+}

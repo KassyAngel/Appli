@@ -98,6 +98,7 @@ export default function OracleMystiqueApp() {
           <RevelationPage
             user={user}
             oracle={oracle}
+            oracleType={selectedOracle as any}
             selectedCardIndices={selectedCardIndices}
             onBack={handleBackToOracle}
             onHome={handleBackToHome}

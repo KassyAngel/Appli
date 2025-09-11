@@ -2,11 +2,12 @@ import { useState, useEffect } from 'react';
 import FlipCard from '@/components/FlipCard';
 import SummaryCard from '@/components/SummaryCard';
 import MysticalButton from '@/components/MysticalButton';
-import { OracleData, OracleCard, UserSession } from '@shared/schema';
+import { OracleData, OracleCard, UserSession, OracleType } from '@shared/schema';
 
 interface RevelationPageProps {
   user: UserSession;
   oracle: OracleData;
+  oracleType: OracleType;
   selectedCardIndices: number[];
   onBack: () => void;
   onHome: () => void;
@@ -15,6 +16,7 @@ interface RevelationPageProps {
 export default function RevelationPage({ 
   user, 
   oracle, 
+  oracleType,
   selectedCardIndices, 
   onBack, 
   onHome 
@@ -22,7 +24,9 @@ export default function RevelationPage({
   const [flippedCards, setFlippedCards] = useState<string[]>([]);
   const [showSummary, setShowSummary] = useState(false);
 
-  const positions = ['Passé', 'Présent', 'Futur'];
+  const isDailyReading = oracleType === 'daily';
+  const positions = isDailyReading ? ['Conseil du Jour'] : ['Passé', 'Présent', 'Futur'];
+  const maxCards = isDailyReading ? 1 : 3;
   const selectedCards: OracleCard[] = selectedCardIndices.map(index => oracle.cards[index]);
 
   const handleCardFlip = (position: string) => {
@@ -30,7 +34,7 @@ export default function RevelationPage({
       const newFlippedCards = [...flippedCards, position];
       setFlippedCards(newFlippedCards);
       
-      if (newFlippedCards.length === 3) {
+      if (newFlippedCards.length === maxCards) {
         setTimeout(() => {
           setShowSummary(true);
         }, 1000);
@@ -43,6 +47,17 @@ export default function RevelationPage({
     const genderText = user.gender === 'femme' ? 'Ma chère' : user.gender === 'homme' ? 'Mon cher' : 'Chère âme';
     const zodiacText = user.zodiacSign ? `En tant que ${user.zodiacSign.name}, ` : '';
     
+    if (isDailyReading) {
+      const dailyCard = selectedCards[0];
+      return `Bonjour ${user.name} ! Voici ton conseil pour cette belle journée. ${zodiacText}la carte "${dailyCard.name}" a une énergie spéciale pour toi aujourd'hui.
+
+${dailyCard.meaning}
+
+En tant que ${user.zodiacSign ? user.zodiacSign.name : 'personne intuitive'}, tu as la sagesse nécessaire pour bien utiliser ce conseil. Fais confiance à ton instinct et laisse cette énergie positive guider tes actions d'aujourd'hui.
+
+Bonne journée ${genderText} ${user.name}, et que les étoiles illuminent ton chemin ! ✨`;
+    }
+
     const pastCard = selectedCards[0];
     const presentCard = selectedCards[1];
     const futureCard = selectedCards[2];
@@ -78,10 +93,10 @@ Conseil des anciens : ${user.name}, ton esprit de ${user.zodiacSign ? user.zodia
     <div className="revelation-page min-h-screen p-5">
       <div className="revelation-header text-center mb-12">
         <h1 className="mystical-title text-3xl md:text-5xl font-bold font-serif mb-4">
-          Votre Tirage - {oracle.title}
+          {isDailyReading ? 'Votre Conseil du Jour' : `Votre Tirage - ${oracle.title}`}
         </h1>
         <p className="text-[#b19cd9] text-lg italic">
-          Cliquez sur chaque carte pour révéler votre destinée
+          {isDailyReading ? 'Cliquez sur votre carte pour révéler le message du jour' : 'Cliquez sur chaque carte pour révéler votre destinée'}
         </p>
       </div>
 

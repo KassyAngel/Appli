@@ -14,6 +14,12 @@ export default function OracleSelection({ user, onOracleSelect, onBack }: Oracle
 
   const oracles = [
     {
+      id: 'daily',
+      title: 'Tirage du Jour',
+      description: 'Une carte pour vous guider et vous inspirer aujourd\'hui',
+      icon: '☀️'
+    },
+    {
       id: 'tarot',
       title: 'Tarot de Marseille',
       description: 'Les 22 arcanes majeurs révèlent les grands événements de votre vie',

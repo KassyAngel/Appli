@@ -88,6 +88,7 @@ export default function OracleMystiqueApp() {
           <CardGame
             user={user}
             oracle={oracle}
+            oracleType={selectedOracle as any}
             onCardsSelected={handleCardsSelected}
             onBack={handleBackToOracle}
           />

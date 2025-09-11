@@ -1,34 +1,37 @@
 import { useState } from 'react';
 import TarotCard from '@/components/TarotCard';
 import MysticalButton from '@/components/MysticalButton';
-import { OracleData, UserSession } from '@shared/schema';
+import { OracleData, UserSession, OracleType } from '@shared/schema';
 
 interface CardGameProps {
   user: UserSession;
   oracle: OracleData;
+  oracleType: OracleType;
   onCardsSelected: (selectedCardIndices: number[]) => void;
   onBack: () => void;
 }
 
-export default function CardGame({ user, oracle, onCardsSelected, onBack }: CardGameProps) {
+export default function CardGame({ user, oracle, oracleType, onCardsSelected, onBack }: CardGameProps) {
   const [selectedCards, setSelectedCards] = useState<number[]>([]);
+
+  const maxCards = oracleType === 'daily' ? 1 : 3;
 
   const handleCardClick = (cardIndex: number) => {
     if (selectedCards.includes(cardIndex)) {
       setSelectedCards(selectedCards.filter(index => index !== cardIndex));
-    } else if (selectedCards.length < 3) {
+    } else if (selectedCards.length < maxCards) {
       setSelectedCards([...selectedCards, cardIndex]);
     }
   };
 
   const handleReveal = () => {
-    if (selectedCards.length === 3) {
+    if (selectedCards.length === maxCards) {
       console.log('Cards selected for revelation:', selectedCards);
       onCardsSelected(selectedCards);
     }
   };
 
-  const isComplete = selectedCards.length === 3;
+  const isComplete = selectedCards.length === maxCards;
 
   return (
     <div className="game-area w-full text-center">
@@ -46,7 +49,10 @@ export default function CardGame({ user, oracle, onCardsSelected, onBack }: Card
           {oracle.description}
         </p>
         <p className="text-[#c9a9dd] text-base mt-4">
-          Choisissez 3 cartes pour votre tirage passé-présent-futur
+          {oracleType === 'daily' 
+            ? 'Choisissez 1 carte pour votre conseil du jour'
+            : 'Choisissez 3 cartes pour votre tirage passé-présent-futur'
+          }
         </p>
       </div>
 
@@ -56,7 +62,7 @@ export default function CardGame({ user, oracle, onCardsSelected, onBack }: Card
             key={index}
             number={index + 1}
             isSelected={selectedCards.includes(index)}
-            isSelectable={selectedCards.length < 3 || selectedCards.includes(index)}
+            isSelectable={selectedCards.length < maxCards || selectedCards.includes(index)}
             onClick={() => handleCardClick(index)}
           />
         ))}
@@ -64,7 +70,7 @@ export default function CardGame({ user, oracle, onCardsSelected, onBack }: Card
 
       <div className="controls">
         <p className="text-[#b19cd9] mb-4">
-          Cartes sélectionnées: {selectedCards.length}/3
+          Cartes sélectionnées: {selectedCards.length}/{maxCards}
         </p>
         <MysticalButton
           onClick={handleReveal}

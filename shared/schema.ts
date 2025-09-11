@@ -54,7 +54,7 @@ export interface UserSession {
 }
 
 // Oracle types
-export type OracleType = 'daily' | 'tarot' | 'angels' | 'runes';
+export type OracleType = 'daily' | 'horoscope' | 'tarot' | 'angels' | 'runes';
 
 // Card position for reading
 export type CardPosition = 'past' | 'present' | 'future';

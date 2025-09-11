@@ -29,6 +29,11 @@ export const oracleData: Record<string, OracleData> = {
       { name: 'Inspiration', meaning: 'Laissez-vous inspirer par ce qui vous entoure. L\'inspiration est partout.' }
     ]
   },
+  horoscope: {
+    title: 'Horoscope du Jour',
+    description: 'Découvrez ce que les astres vous réservent aujourd\'hui selon votre signe',
+    cards: [] // L'horoscope n'utilise pas de cartes
+  },
   tarot: {
     title: 'Tarot de Marseille',
     description: 'Les 22 arcanes majeurs révèlent les grands événements de votre vie',

@@ -6,10 +6,11 @@ import GenderPage from './GenderPage';
 import OracleSelection from './OracleSelection';
 import CardGame from './CardGame';
 import RevelationPage from './RevelationPage';
+import HoroscopePage from './HoroscopePage';
 import { UserSession, ZodiacSign } from '@shared/schema';
 import { oracleData } from '@/data/oracleData';
 
-type AppStep = 'name' | 'date' | 'gender' | 'oracle' | 'game' | 'revelation';
+type AppStep = 'name' | 'date' | 'gender' | 'oracle' | 'game' | 'revelation' | 'horoscope';
 
 export default function OracleMystiqueApp() {
   const [currentStep, setCurrentStep] = useState<AppStep>('name');
@@ -38,7 +39,12 @@ export default function OracleMystiqueApp() {
 
   const handleOracleSelect = (oracleType: string) => {
     setSelectedOracle(oracleType);
-    setCurrentStep('game');
+    // L'horoscope va directement à la page horoscope, les autres vont au jeu de cartes
+    if (oracleType === 'horoscope') {
+      setCurrentStep('horoscope');
+    } else {
+      setCurrentStep('game');
+    }
   };
 
   const handleCardsSelected = (cardIndices: number[]) => {
@@ -100,6 +106,14 @@ export default function OracleMystiqueApp() {
             oracle={oracle}
             oracleType={selectedOracle as any}
             selectedCardIndices={selectedCardIndices}
+            onBack={handleBackToOracle}
+            onHome={handleBackToHome}
+          />
+        )}
+        
+        {currentStep === 'horoscope' && (
+          <HoroscopePage
+            user={user}
             onBack={handleBackToOracle}
             onHome={handleBackToHome}
           />

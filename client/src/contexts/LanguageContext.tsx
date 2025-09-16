@@ -83,6 +83,11 @@ const translations: Record<Language, Record<string, string>> = {
     'revelation.positions.future': 'Futur',
     'revelation.summary.title': 'Votre Interprétation Personnalisée',
     'revelation.newConsultation': 'Nouvelle consultation',
+    'revelation.title.daily': 'Votre Conseil du Jour',
+    'revelation.title.reading': 'Votre Tirage - {oracle}',
+    'revelation.instruction.daily': 'Cliquez sur votre carte pour révéler le message du jour',
+    'revelation.instruction.reading': 'Cliquez sur chaque carte pour révéler votre destinée',
+    'revelation.flipCard.reveal': 'Touchez pour révéler',
     
     // Horoscope
     'horoscope.title': 'Horoscope du Jour',
@@ -171,6 +176,11 @@ const translations: Record<Language, Record<string, string>> = {
     'revelation.positions.future': 'Future',
     'revelation.summary.title': 'Your Personalized Interpretation',
     'revelation.newConsultation': 'New consultation',
+    'revelation.title.daily': 'Your Daily Advice',
+    'revelation.title.reading': 'Your Reading - {oracle}',
+    'revelation.instruction.daily': 'Click on your card to reveal today\'s message',
+    'revelation.instruction.reading': 'Click on each card to reveal your destiny',
+    'revelation.flipCard.reveal': 'Touch to reveal',
     
     // Horoscope
     'horoscope.title': 'Daily Horoscope',
@@ -259,6 +269,11 @@ const translations: Record<Language, Record<string, string>> = {
     'revelation.positions.future': 'Futuro',
     'revelation.summary.title': 'Tu Interpretación Personalizada',
     'revelation.newConsultation': 'Nueva consulta',
+    'revelation.title.daily': 'Tu Consejo del Día',
+    'revelation.title.reading': 'Tu Tirada - {oracle}',
+    'revelation.instruction.daily': 'Haz clic en tu carta para revelar el mensaje del día',
+    'revelation.instruction.reading': 'Haz clic en cada carta para revelar tu destino',
+    'revelation.flipCard.reveal': 'Toca para revelar',
     
     // Horoscope
     'horoscope.title': 'Horóscopo Diario',
@@ -347,6 +362,11 @@ const translations: Record<Language, Record<string, string>> = {
     'revelation.positions.future': 'Zukunft',
     'revelation.summary.title': 'Ihre Personalisierte Interpretation',
     'revelation.newConsultation': 'Neue Beratung',
+    'revelation.title.daily': 'Ihr Täglicher Rat',
+    'revelation.title.reading': 'Ihre Lesung - {oracle}',
+    'revelation.instruction.daily': 'Klicken Sie auf Ihre Karte, um die heutige Nachricht zu enthüllen',
+    'revelation.instruction.reading': 'Klicken Sie auf jede Karte, um Ihr Schicksal zu enthüllen',
+    'revelation.flipCard.reveal': 'Berühren zum Enthüllen',
     
     // Horoscope
     'horoscope.title': 'Tageshoroskop',
@@ -435,6 +455,11 @@ const translations: Record<Language, Record<string, string>> = {
     'revelation.positions.future': 'Futuro',
     'revelation.summary.title': 'La Tua Interpretazione Personalizzata',
     'revelation.newConsultation': 'Nuova consultazione',
+    'revelation.title.daily': 'Il Tuo Consiglio del Giorno',
+    'revelation.title.reading': 'La Tua Lettura - {oracle}',
+    'revelation.instruction.daily': 'Clicca sulla tua carta per rivelare il messaggio del giorno',
+    'revelation.instruction.reading': 'Clicca su ogni carta per rivelare il tuo destino',
+    'revelation.flipCard.reveal': 'Tocca per rivelare',
     
     // Horoscope
     'horoscope.title': 'Oroscopo Giornaliero',

@@ -97,10 +97,16 @@ Conseil des anciens : ${user.name}, ton esprit de ${user.zodiacSign ? user.zodia
     <div className="revelation-page min-h-screen p-5">
       <div className="revelation-header text-center mb-12">
         <h1 className="mystical-title text-3xl md:text-5xl font-bold font-serif mb-4">
-          {isDailyReading ? 'Votre Conseil du Jour' : `Votre Tirage - ${oracle.title}`}
+          {isDailyReading 
+            ? t('revelation.title.daily')
+            : t('revelation.title.reading').replace('{oracle}', oracle.title)
+          }
         </h1>
         <p className="text-[#b19cd9] text-lg italic">
-          {isDailyReading ? 'Cliquez sur votre carte pour révéler le message du jour' : 'Cliquez sur chaque carte pour révéler votre destinée'}
+          {isDailyReading 
+            ? t('revelation.instruction.daily')
+            : t('revelation.instruction.reading')
+          }
         </p>
       </div>
 

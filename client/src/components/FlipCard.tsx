@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { OracleCard } from '@shared/schema';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface FlipCardProps {
   card: OracleCard;
@@ -18,6 +19,7 @@ export default function FlipCard({
   className 
 }: FlipCardProps) {
   const [sparkles, setSparkles] = useState<Array<{ id: number; x: number; y: number }>>([]);
+  const { t } = useLanguage();
 
   const handleFlip = () => {
     if (!isFlipped && onFlip) {
@@ -60,7 +62,7 @@ export default function FlipCard({
             isFlipped && "pointer-events-none"
           )}>
             <span className="text-sm italic font-light tracking-wide text-white/80">
-              Touchez pour révéler
+              {t('revelation.flipCard.reveal')}
             </span>
           </div>
           

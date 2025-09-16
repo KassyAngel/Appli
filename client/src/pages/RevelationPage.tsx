@@ -3,6 +3,7 @@ import FlipCard from '@/components/FlipCard';
 import SummaryCard from '@/components/SummaryCard';
 import MysticalButton from '@/components/MysticalButton';
 import { OracleData, OracleCard, UserSession, OracleType } from '@shared/schema';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface RevelationPageProps {
   user: UserSession;
@@ -23,9 +24,12 @@ export default function RevelationPage({
 }: RevelationPageProps) {
   const [flippedCards, setFlippedCards] = useState<string[]>([]);
   const [showSummary, setShowSummary] = useState(false);
+  const { t } = useLanguage();
 
   const isDailyReading = oracleType === 'daily';
-  const positions = isDailyReading ? ['Conseil du Jour'] : ['Passé', 'Présent', 'Futur'];
+  const positions = isDailyReading 
+    ? [t('revelation.positions.daily')] 
+    : [t('revelation.positions.past'), t('revelation.positions.present'), t('revelation.positions.future')];
   const maxCards = isDailyReading ? 1 : 3;
   const selectedCards: OracleCard[] = selectedCardIndices.map(index => oracle.cards[index]);
 
@@ -113,14 +117,14 @@ Conseil des anciens : ${user.name}, ton esprit de ${user.zodiacSign ? user.zodia
       </div>
 
       <SummaryCard
-        title="Votre Interprétation Personnalisée"
+        title={t('revelation.summary.title')}
         content={generateInterpretation()}
         isVisible={showSummary}
       />
 
       <div className="revelation-controls text-center mt-10">
         <MysticalButton variant="secondary" onClick={onBack}>
-          ← Nouvelle consultation
+          ← {t('revelation.newConsultation')}
         </MysticalButton>
       </div>
     </div>

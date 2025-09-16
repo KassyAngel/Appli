@@ -2,6 +2,7 @@ import { useState } from 'react';
 import TarotCard from '@/components/TarotCard';
 import MysticalButton from '@/components/MysticalButton';
 import { OracleData, UserSession, OracleType } from '@shared/schema';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface CardGameProps {
   user: UserSession;
@@ -13,6 +14,7 @@ interface CardGameProps {
 
 export default function CardGame({ user, oracle, oracleType, onCardsSelected, onBack }: CardGameProps) {
   const [selectedCards, setSelectedCards] = useState<number[]>([]);
+  const { t } = useLanguage();
 
   const maxCards = oracleType === 'daily' ? 1 : 3;
 
@@ -37,7 +39,7 @@ export default function CardGame({ user, oracle, oracleType, onCardsSelected, on
     <div className="game-area w-full text-center">
       <div className="absolute top-5 left-5">
         <MysticalButton variant="secondary" onClick={onBack} className="px-4 py-2 text-sm">
-          ← Retour
+          ← {t('cardgame.back')}
         </MysticalButton>
       </div>
 
@@ -50,8 +52,8 @@ export default function CardGame({ user, oracle, oracleType, onCardsSelected, on
         </p>
         <p className="text-[#c9a9dd] text-base mt-4">
           {oracleType === 'daily' 
-            ? 'Choisissez 1 carte pour votre conseil du jour'
-            : 'Choisissez 3 cartes pour votre tirage passé-présent-futur'
+            ? t('cardgame.daily.instruction')
+            : t('cardgame.reading.instruction')
           }
         </p>
       </div>
@@ -70,13 +72,13 @@ export default function CardGame({ user, oracle, oracleType, onCardsSelected, on
 
       <div className="controls">
         <p className="text-[#b19cd9] mb-4">
-          Cartes sélectionnées: {selectedCards.length}/{maxCards}
+          {t('cardgame.selected').replace('{current}', selectedCards.length.toString()).replace('{max}', maxCards.toString())}
         </p>
         <MysticalButton
           onClick={handleReveal}
           disabled={!isComplete}
         >
-          RÉVÉLER LES CARTES
+          {t('cardgame.reveal')}
         </MysticalButton>
       </div>
     </div>

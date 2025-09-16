@@ -2,6 +2,7 @@ import { useState } from 'react';
 import OracleCard from '@/components/OracleCard';
 import MysticalButton from '@/components/MysticalButton';
 import { UserSession } from '@shared/schema';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface OracleSelectionProps {
   user: UserSession;
@@ -12,36 +13,37 @@ interface OracleSelectionProps {
 
 export default function OracleSelection({ user, onOracleSelect, onBack, onHome }: OracleSelectionProps) {
   const [selectedOracle, setSelectedOracle] = useState('');
+  const { t } = useLanguage();
 
   const oracles = [
     {
       id: 'daily',
-      title: 'Tirage du Jour',
-      description: 'Une carte pour vous guider et vous inspirer aujourd\'hui',
+      title: t('oracle.daily.title'),
+      description: t('oracle.daily.description'),
       icon: '☀️'
     },
     {
       id: 'horoscope',
-      title: 'Horoscope du Jour',
-      description: 'Découvrez ce que les astres vous réservent aujourd\'hui selon votre signe',
+      title: t('oracle.horoscope.title'),
+      description: t('oracle.horoscope.description'),
       icon: '♈'
     },
     {
       id: 'tarot',
-      title: 'Tarot de Marseille',
-      description: 'Les 22 arcanes majeurs révèlent les grands événements de votre vie',
+      title: t('oracle.tarot.title'),
+      description: t('oracle.tarot.description'),
       icon: '🔮'
     },
     {
       id: 'angels',
-      title: 'Oracle des Anges',
-      description: 'Connectez-vous avec vos guides angéliques pour recevoir leurs messages d\'amour',
+      title: t('oracle.angels.title'),
+      description: t('oracle.angels.description'),
       icon: '👼'
     },
     {
       id: 'runes',
-      title: 'Runes Nordiques',
-      description: 'L\'ancienne sagesse des Vikings vous révèle votre chemin de guerre et de victoire',
+      title: t('oracle.runes.title'),
+      description: t('oracle.runes.description'),
       icon: '⚡'
     }
   ];
@@ -57,10 +59,10 @@ export default function OracleSelection({ user, onOracleSelect, onBack, onHome }
     <div className="main-content w-full">
       <div className="text-center mb-10 p-8">
         <h1 className="mystical-title text-4xl md:text-6xl font-bold font-serif mb-4">
-          Bienvenue {user.name} !
+          {t('oracle.welcome').replace('{name}', user.name)}
         </h1>
         <p className="text-[#b19cd9] text-xl italic">
-          Découvrez les secrets de votre destinée
+          {t('oracle.subtitle')}
         </p>
       </div>
 
@@ -80,10 +82,10 @@ export default function OracleSelection({ user, onOracleSelect, onBack, onHome }
       <div className="text-center">
         <div className="flex gap-4 justify-center flex-wrap">
           <MysticalButton variant="secondary" onClick={onBack}>
-            ← RETOUR
+            ← {t('oracle.back')}
           </MysticalButton>
           <MysticalButton onClick={onHome} data-testid="button-home">
-            🏠 Accueil
+            🏠 {t('oracle.home')}
           </MysticalButton>
         </div>
       </div>

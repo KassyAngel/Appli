@@ -2,6 +2,7 @@ import { useState } from 'react';
 import ProgressBar from '@/components/ProgressBar';
 import GenderSelector from '@/components/GenderSelector';
 import MysticalButton from '@/components/MysticalButton';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface GenderPageProps {
   onNext: (gender: string) => void;
@@ -10,11 +11,12 @@ interface GenderPageProps {
 
 export default function GenderPage({ onNext, onBack }: GenderPageProps) {
   const [selectedGender, setSelectedGender] = useState('');
+  const { t } = useLanguage();
 
   const genderOptions = [
-    { value: 'homme', label: 'Homme', icon: '♂' },
-    { value: 'femme', label: 'Féminin', icon: '♀' },
-    { value: 'autre', label: 'Autre', icon: '⚥' }
+    { value: 'homme', label: t('gender.male'), icon: '♂' },
+    { value: 'femme', label: t('gender.female'), icon: '♀' },
+    { value: 'autre', label: t('gender.other'), icon: '⚥' }
   ];
 
   const handleNext = () => {
@@ -29,11 +31,11 @@ export default function GenderPage({ onNext, onBack }: GenderPageProps) {
       <ProgressBar progress={100} />
       
       <h1 className="mystical-title text-4xl md:text-5xl font-bold font-serif mb-8">
-        Sexe
+        {t('gender.title')}
       </h1>
       
       <p className="text-[#b19cd9] text-xl mb-12 leading-relaxed">
-        Entrez votre sexe pour fournir un contexte à l'IA
+        {t('gender.subtitle')}
       </p>
       
       <div className="mb-10">
@@ -46,10 +48,10 @@ export default function GenderPage({ onNext, onBack }: GenderPageProps) {
       
       <div className="flex gap-5 flex-wrap justify-center">
         <MysticalButton variant="secondary" onClick={onBack}>
-          ← RETOUR
+          ← {t('gender.back')}
         </MysticalButton>
         <MysticalButton onClick={handleNext} disabled={!selectedGender}>
-          COMMENCER
+          {t('gender.next')}
         </MysticalButton>
       </div>
     </div>

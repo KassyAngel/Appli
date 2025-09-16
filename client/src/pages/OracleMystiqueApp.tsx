@@ -96,6 +96,7 @@ export default function OracleMystiqueApp() {
             user={user}
             onOracleSelect={handleOracleSelect}
             onBack={handleBackToGender}
+            onHome={handleBackToHome}
           />
         )}
         

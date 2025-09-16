@@ -7,9 +7,10 @@ interface OracleSelectionProps {
   user: UserSession;
   onOracleSelect: (oracleType: string) => void;
   onBack: () => void;
+  onHome: () => void;
 }
 
-export default function OracleSelection({ user, onOracleSelect, onBack }: OracleSelectionProps) {
+export default function OracleSelection({ user, onOracleSelect, onBack, onHome }: OracleSelectionProps) {
   const [selectedOracle, setSelectedOracle] = useState('');
 
   const oracles = [
@@ -77,9 +78,14 @@ export default function OracleSelection({ user, onOracleSelect, onBack }: Oracle
       </div>
 
       <div className="text-center">
-        <MysticalButton variant="secondary" onClick={onBack}>
-          ← RETOUR
-        </MysticalButton>
+        <div className="flex gap-4 justify-center flex-wrap">
+          <MysticalButton variant="secondary" onClick={onBack}>
+            ← RETOUR
+          </MysticalButton>
+          <MysticalButton onClick={onHome} data-testid="button-home">
+            🏠 Accueil
+          </MysticalButton>
+        </div>
       </div>
     </div>
   );

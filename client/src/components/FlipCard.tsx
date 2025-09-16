@@ -55,13 +55,19 @@ export default function FlipCard({
           onClick={handleFlip}
           data-testid={`flip-card-${position.toLowerCase()}`}
         >
-          <div className="flip-card-front absolute w-full h-full backface-hidden rounded-2xl flex items-center justify-center font-bold mystical-card">
+          <div className={cn(
+            "flip-card-front absolute w-full h-full backface-hidden rounded-2xl flex items-center justify-center font-bold mystical-card",
+            isFlipped && "pointer-events-none"
+          )}>
             <span className="text-sm italic font-light tracking-wide text-white/80">
               Touchez pour révéler
             </span>
           </div>
           
-          <div className="flip-card-back absolute w-full h-full backface-hidden rounded-2xl flex flex-col items-center justify-center font-bold p-5 mystical-card border-2 border-[#ffd700] rotate-y-180">
+          <div className={cn(
+            "flip-card-back absolute w-full h-full backface-hidden rounded-2xl flex flex-col items-center justify-center font-bold p-5 mystical-card border-2 border-[#ffd700] rotate-y-180",
+            isFlipped && "mystical-card-flipped"
+          )}>
             <h3 className="text-[#ffd700] text-base font-bold mb-4 text-center font-serif">
               {card.name}
             </h3>

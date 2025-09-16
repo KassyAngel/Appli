@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import StarsBackground from '@/components/StarsBackground';
+import LandingPage from './LandingPage';
 import NamePage from './NamePage';
 import DatePage from './DatePage';
 import GenderPage from './GenderPage';
@@ -10,10 +11,10 @@ import HoroscopePage from './HoroscopePage';
 import { UserSession, ZodiacSign } from '@shared/schema';
 import { oracleData } from '@/data/oracleData';
 
-type AppStep = 'name' | 'date' | 'gender' | 'oracle' | 'game' | 'revelation' | 'horoscope';
+type AppStep = 'landing' | 'name' | 'date' | 'gender' | 'oracle' | 'game' | 'revelation' | 'horoscope';
 
 export default function OracleMystiqueApp() {
-  const [currentStep, setCurrentStep] = useState<AppStep>('name');
+  const [currentStep, setCurrentStep] = useState<AppStep>('landing');
   const [user, setUser] = useState<UserSession>({
     name: '',
     birthDate: '',
@@ -21,6 +22,10 @@ export default function OracleMystiqueApp() {
   });
   const [selectedOracle, setSelectedOracle] = useState('');
   const [selectedCardIndices, setSelectedCardIndices] = useState<number[]>([]);
+
+  const handleEnter = () => {
+    setCurrentStep('name');
+  };
 
   const handleNameSubmit = (name: string) => {
     setUser(prev => ({ ...prev, name }));
@@ -57,7 +62,7 @@ export default function OracleMystiqueApp() {
   const handleBackToGender = () => setCurrentStep('gender');
   const handleBackToOracle = () => setCurrentStep('oracle');
   const handleBackToHome = () => {
-    setCurrentStep('name');
+    setCurrentStep('landing');
     setUser({ name: '', birthDate: '', gender: '' });
     setSelectedOracle('');
     setSelectedCardIndices([]);
@@ -70,6 +75,10 @@ export default function OracleMystiqueApp() {
       <StarsBackground />
       
       <div className="relative z-10 max-w-6xl mx-auto p-5 min-h-screen flex flex-col justify-center items-center">
+        {currentStep === 'landing' && (
+          <LandingPage onEnter={handleEnter} />
+        )}
+        
         {currentStep === 'name' && (
           <NamePage onNext={handleNameSubmit} />
         )}

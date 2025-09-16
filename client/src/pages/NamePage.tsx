@@ -22,7 +22,7 @@ export default function NamePage({ onNext }: NamePageProps) {
       <ProgressBar progress={33} />
       
       <h1 className="mystical-title text-4xl md:text-5xl font-bold font-serif mb-8">
-        Nom de famille
+        Prénom
       </h1>
       
       <p className="text-[#b19cd9] text-xl mb-12 leading-relaxed">

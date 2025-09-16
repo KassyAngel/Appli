@@ -99,7 +99,7 @@ Conseil des anciens : ${user.name}, ton esprit de ${user.zodiacSign ? user.zodia
         <h1 className="mystical-title text-3xl md:text-5xl font-bold font-serif mb-4">
           {isDailyReading 
             ? t('revelation.title.daily')
-            : t('revelation.title.reading').replace('{oracle}', oracle.title)
+            : t('revelation.title.reading', { oracle: oracle.title })
           }
         </h1>
         <p className="text-[#b19cd9] text-lg italic">

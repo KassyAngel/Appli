@@ -2,6 +2,7 @@ import { useState } from 'react';
 import ProgressBar from '@/components/ProgressBar';
 import MysticalInput from '@/components/MysticalInput';
 import MysticalButton from '@/components/MysticalButton';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface NamePageProps {
   onNext: (name: string) => void;
@@ -9,6 +10,7 @@ interface NamePageProps {
 
 export default function NamePage({ onNext }: NamePageProps) {
   const [name, setName] = useState('');
+  const { t } = useLanguage();
 
   const handleNext = () => {
     if (name.trim()) {
@@ -22,16 +24,16 @@ export default function NamePage({ onNext }: NamePageProps) {
       <ProgressBar progress={33} />
       
       <h1 className="mystical-title text-4xl md:text-5xl font-bold font-serif mb-8">
-        Prénom
+        {t('name.title')}
       </h1>
       
       <p className="text-[#b19cd9] text-xl mb-12 leading-relaxed">
-        Comment préférez-vous être appelé ? Entrez votre nom ou votre surnom
+        {t('name.subtitle')}
       </p>
       
       <div className="w-full mb-8">
         <MysticalInput
-          placeholder="Entrez votre nom"
+          placeholder={t('name.placeholder')}
           value={name}
           onChange={setName}
           maxLength={30}
@@ -45,7 +47,7 @@ export default function NamePage({ onNext }: NamePageProps) {
         disabled={!name.trim()}
         data-testid="button-next"
       >
-        SUIVANT
+        {t('name.next')}
       </MysticalButton>
     </div>
   );

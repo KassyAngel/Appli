@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import MysticalButton from '@/components/MysticalButton';
 import SummaryCard from '@/components/SummaryCard';
 import { UserSession } from '@shared/schema';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface HoroscopePageProps {
   user: UserSession;
@@ -39,6 +40,7 @@ const signMapping: Record<string, string> = {
 
 export default function HoroscopePage({ user, onBack, onHome }: HoroscopePageProps) {
   const [showInterpretation, setShowInterpretation] = useState(false);
+  const { t } = useLanguage();
 
   // Obtenir le signe en anglais pour l'API
   const englishSign = user.zodiacSign ? signMapping[user.zodiacSign.name] : 'aries';
@@ -91,13 +93,13 @@ ${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette bel
     return (
       <div className="horoscope-page min-h-screen p-5 text-center">
         <h1 className="mystical-title text-3xl md:text-5xl font-bold font-serif mb-8">
-          Horoscope du Jour
+          {t('horoscope.title')}
         </h1>
         <p className="text-[#b19cd9] text-lg mb-8">
-          Désolé, nous avons besoin de votre signe astrologique pour afficher votre horoscope.
+          {t('horoscope.noSign')}
         </p>
         <MysticalButton onClick={onBack}>
-          ← Retour
+          {t('common.back')}
         </MysticalButton>
       </div>
     );
@@ -107,7 +109,7 @@ ${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette bel
     <div className="horoscope-page min-h-screen p-5">
       <div className="horoscope-header text-center mb-12">
         <h1 className="mystical-title text-3xl md:text-5xl font-bold font-serif mb-4">
-          Horoscope du Jour
+          {t('horoscope.title')}
         </h1>
         <div className="text-center mb-8">
           <div className="text-6xl mb-4">{user.zodiacSign.symbol}</div>
@@ -126,7 +128,7 @@ ${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette bel
             <div className="stars-spinner"></div>
           </div>
           <p className="text-[#b19cd9] text-lg">
-            Les astres révèlent vos prédictions...
+            {t('horoscope.loading')}
           </p>
         </div>
       )}
@@ -134,17 +136,17 @@ ${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette bel
       {error && (
         <div className="text-center mb-8">
           <p className="text-[#ff6b6b] text-lg mb-4">
-            Désolé, impossible de récupérer votre horoscope du jour.
+            {t('horoscope.error')}
           </p>
-          <MysticalButton onClick={handleRetry} data-testid="button-réessayer">
-            Réessayer
+          <MysticalButton onClick={handleRetry} data-testid="button-retry">
+            {t('horoscope.retry')}
           </MysticalButton>
         </div>
       )}
 
       {horoscope && (
         <SummaryCard
-          title="Vos Prédictions Astrales"
+          title={t('horoscope.predictions')}
           content={generateInterpretation()}
           isVisible={showInterpretation}
         />
@@ -153,10 +155,10 @@ ${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette bel
       <div className="horoscope-controls text-center mt-10">
         <div className="flex gap-4 justify-center flex-wrap">
           <MysticalButton variant="secondary" onClick={onBack} data-testid="button-new-consultation">
-            Nouvelle consultation
+            {t('horoscope.newConsultation')}
           </MysticalButton>
           <MysticalButton onClick={onHome} data-testid="button-home">
-            Accueil
+            {t('horoscope.home')}
           </MysticalButton>
         </div>
       </div>

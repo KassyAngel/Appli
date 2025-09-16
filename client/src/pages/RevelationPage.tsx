@@ -131,6 +131,7 @@ export default function RevelationPage({
             key={positions[index]}
             card={card}
             position={positions[index]}
+            oracleType={oracleType}
             isFlipped={flippedCards.includes(positions[index])}
             onFlip={() => handleCardFlip(positions[index])}
           />

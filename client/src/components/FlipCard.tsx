@@ -6,6 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 interface FlipCardProps {
   card: OracleCard;
   position: string;
+  oracleType: string;
   isFlipped?: boolean;
   onFlip?: () => void;
   className?: string;
@@ -14,12 +15,38 @@ interface FlipCardProps {
 export default function FlipCard({ 
   card, 
   position, 
+  oracleType,
   isFlipped = false, 
   onFlip, 
   className 
 }: FlipCardProps) {
   const [sparkles, setSparkles] = useState<Array<{ id: number; x: number; y: number }>>([]);
   const { t } = useLanguage();
+
+  // Determine the oracle category for translation keys
+  const getOracleCategory = () => {
+    if (oracleType === 'runes') return 'runes';
+    if (oracleType === 'tarot') return 'tarot';
+    if (oracleType === 'angels') return 'angels';
+    if (oracleType === 'daily') return 'daily';
+    return 'runes'; // fallback
+  };
+
+  const getTranslatedCardName = () => {
+    const category = getOracleCategory();
+    const cardKey = card.name.replace(/\s+/g, '').replace(/'/g, '');
+    const translationKey = `cards.${category}.${cardKey}.name`;
+    const translated = t(translationKey);
+    return translated !== translationKey ? translated : card.name;
+  };
+
+  const getTranslatedCardMeaning = () => {
+    const category = getOracleCategory();
+    const cardKey = card.name.replace(/\s+/g, '').replace(/'/g, '');
+    const translationKey = `cards.${category}.${cardKey}.meaning`;
+    const translated = t(translationKey);
+    return translated !== translationKey ? translated : card.meaning;
+  };
 
   const handleFlip = () => {
     if (!isFlipped && onFlip) {
@@ -71,10 +98,10 @@ export default function FlipCard({
             isFlipped && "mystical-card-flipped"
           )}>
             <h3 className="text-[#ffd700] text-base font-bold mb-4 text-center font-serif">
-              {card.name}
+              {getTranslatedCardName()}
             </h3>
             <div className="text-[#c9a9dd] text-sm leading-relaxed text-center italic">
-              {card.meaning}
+              {getTranslatedCardMeaning()}
             </div>
           </div>
         </div>

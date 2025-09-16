@@ -70,23 +70,42 @@ export default function HoroscopePage({ user, onBack, onHome }: HoroscopePagePro
   const generateInterpretation = (): string => {
     if (!horoscope || !user.zodiacSign) return '';
 
-    const genderText = user.gender === 'femme' ? 'Ma chère' : user.gender === 'homme' ? 'Mon cher' : 'Chère âme';
+    const genderText = t(`interpretation.gender.${user.gender || 'autre'}`);
     
-    return `Salut ${user.name} ! Voici ton horoscope du jour en tant que ${user.zodiacSign.name} ${user.zodiacSign.symbol}
+    const greeting = t('horoscope.greeting', {
+      name: user.name,
+      zodiacSign: user.zodiacSign.name,
+      zodiacSymbol: user.zodiacSign.symbol
+    });
+    
+    const predictionsTitle = t('horoscope.predictions.title');
+    const moodToday = t('horoscope.mood.today', { mood: horoscope.mood });
+    const moodEnergy = t('horoscope.mood.energy');
+    const assetsTitle = t('horoscope.assets.title');
+    const luckyNumber = t('horoscope.assets.luckyNumber', { luckyNumber: horoscope.luckyNumber });
+    const luckyColor = t('horoscope.assets.luckyColor', { luckyColor: horoscope.luckyColor });
+    const compatibility = t('horoscope.compatibility', { compatibility: horoscope.compatibility });
+    const finalMessage = t('horoscope.message', {
+      genderText,
+      name: user.name,
+      zodiacSign: user.zodiacSign.name
+    });
+    
+    return `${greeting}
 
-Prévisions du jour :
+${predictionsTitle}
 ${horoscope.description}
 
-Ton humeur aujourd'hui : ${horoscope.mood}
-Cette énergie va t'accompagner toute la journée. Profite-en pour faire les choses qui te font du bien !
+${moodToday}
+${moodEnergy}
 
-Tes atouts du jour :
-• Chiffre porte-bonheur : ${horoscope.luckyNumber}
-• Couleur porte-bonheur : ${horoscope.luckyColor}
+${assetsTitle}
+${luckyNumber}
+${luckyColor}
 
-Compatibilité : Tu t'entendras particulièrement bien avec les signes ${horoscope.compatibility} aujourd'hui. C'est le moment idéal pour renforcer tes relations !
+${compatibility}
 
-${genderText} ${user.name}, en tant que ${user.zodiacSign.name}, tu as cette belle énergie qui attire les bonnes choses. Fais confiance aux astres et à ton intuition aujourd'hui !`;
+${finalMessage}`;
   };
 
   if (!user.zodiacSign) {

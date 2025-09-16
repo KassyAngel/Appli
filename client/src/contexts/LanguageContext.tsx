@@ -117,6 +117,17 @@ const translations: Record<Language, Record<string, string>> = {
     'interpretation.fallback.angels': 'âme douce',
     'interpretation.fallback.runes': 'battant',
     
+    // Horoscope daily sections
+    'horoscope.greeting': `Salut {name} ! Voici ton horoscope du jour en tant que {zodiacSign} {zodiacSymbol}`,
+    'horoscope.predictions.title': 'Prévisions du jour :',
+    'horoscope.mood.today': 'Ton humeur aujourd\'hui : {mood}',
+    'horoscope.mood.energy': 'Cette énergie va t\'accompagner toute la journée. Profite-en pour faire les choses qui te font du bien !',
+    'horoscope.assets.title': 'Tes atouts du jour :',
+    'horoscope.assets.luckyNumber': '• Chiffre porte-bonheur : {luckyNumber}',
+    'horoscope.assets.luckyColor': '• Couleur porte-bonheur : {luckyColor}',
+    'horoscope.compatibility': 'Compatibilité : Tu t\'entendras particulièrement bien avec les signes {compatibility} aujourd\'hui. C\'est le moment idéal pour renforcer tes relations !',
+    'horoscope.message': `{genderText} {name}, en tant que {zodiacSign}, tu as cette belle énergie qui attire les bonnes choses. Fais confiance aux astres et à ton intuition aujourd\'hui !`,
+    
     // Card Names and Meanings - Runes
     'cards.runes.Fehu.name': 'Fehu',
     'cards.runes.Fehu.meaning': 'Richesse, prospérité, nouveau départ financier',
@@ -288,6 +299,17 @@ const translations: Record<Language, Record<string, string>> = {
     'interpretation.fallback.angels': 'gentle soul',
     'interpretation.fallback.runes': 'fighter',
     
+    // Horoscope daily sections
+    'horoscope.greeting': `Hi {name}! Here's your daily horoscope as {zodiacSign} {zodiacSymbol}`,
+    'horoscope.predictions.title': 'Today\'s predictions:',
+    'horoscope.mood.today': 'Your mood today: {mood}',
+    'horoscope.mood.energy': 'This energy will accompany you all day. Take advantage of it to do things that make you feel good!',
+    'horoscope.assets.title': 'Your assets of the day:',
+    'horoscope.assets.luckyNumber': '• Lucky number: {luckyNumber}',
+    'horoscope.assets.luckyColor': '• Lucky color: {luckyColor}',
+    'horoscope.compatibility': 'Compatibility: You will get along particularly well with {compatibility} signs today. It\'s the ideal time to strengthen your relationships!',
+    'horoscope.message': `{genderText} {name}, as {zodiacSign}, you have this beautiful energy that attracts good things. Trust the stars and your intuition today!`,
+    
     // Card Names and Meanings - Runes
     'cards.runes.Fehu.name': 'Fehu',
     'cards.runes.Fehu.meaning': 'Wealth, prosperity, new financial beginning',
@@ -364,6 +386,17 @@ const translations: Record<Language, Record<string, string>> = {
     'oracle.runes.title': 'Runas Nórdicas',
     'oracle.runes.description': 'La antigua sabiduría de los vikingos revela tu camino de guerra y victoria',
     
+    // Horoscope daily sections
+    'horoscope.greeting': `¡Hola {name}! Aquí tienes tu horóscopo diario como {zodiacSign} {zodiacSymbol}`,
+    'horoscope.predictions.title': 'Predicciones del día:',
+    'horoscope.mood.today': 'Tu estado de ánimo hoy: {mood}',
+    'horoscope.mood.energy': '¡Esta energía te acompañará todo el día. Aprovéchala para hacer cosas que te hagan sentir bien!',
+    'horoscope.assets.title': 'Tus ventajas del día:',
+    'horoscope.assets.luckyNumber': '• Número de la suerte: {luckyNumber}',
+    'horoscope.assets.luckyColor': '• Color de la suerte: {luckyColor}',
+    'horoscope.compatibility': 'Compatibilidad: Te llevarás particularmente bien con los signos {compatibility} hoy. ¡Es el momento ideal para fortalecer tus relaciones!',
+    'horoscope.message': `{genderText} {name}, como {zodiacSign}, tienes esta hermosa energía que atrae cosas buenas. ¡Confía en las estrellas y en tu intuición hoy!`,
+    
     // Card Names and Meanings - Runes
     'cards.runes.Fehu.name': 'Fehu',
     'cards.runes.Fehu.meaning': 'Riqueza, prosperidad, nuevo comienzo financiero',
@@ -430,6 +463,17 @@ const translations: Record<Language, Record<string, string>> = {
     'oracle.runes.title': 'Nordische Runen',
     'oracle.runes.description': 'Die alte Weisheit der Wikinger offenbart Ihren Weg des Krieges und des Sieges',
     
+    // Horoscope daily sections
+    'horoscope.greeting': `Hallo {name}! Hier ist Ihr Tageshoroskop als {zodiacSign} {zodiacSymbol}`,
+    'horoscope.predictions.title': 'Vorhersagen für den Tag:',
+    'horoscope.mood.today': 'Ihre Stimmung heute: {mood}',
+    'horoscope.mood.energy': 'Diese Energie wird Sie den ganzen Tag begleiten. Nutzen Sie sie, um Dinge zu tun, die Ihnen gut tun!',
+    'horoscope.assets.title': 'Ihre Trümpfe des Tages:',
+    'horoscope.assets.luckyNumber': '• Glückszahl: {luckyNumber}',
+    'horoscope.assets.luckyColor': '• Glücksfarbe: {luckyColor}',
+    'horoscope.compatibility': 'Kompatibilität: Sie werden sich heute besonders gut mit {compatibility} Zeichen verstehen. Es ist der ideale Zeitpunkt, um Ihre Beziehungen zu stärken!',
+    'horoscope.message': `{genderText} {name}, als {zodiacSign} haben Sie diese schöne Energie, die gute Dinge anzieht. Vertrauen Sie heute auf die Sterne und Ihre Intuition!`,
+    
     // Card Names and Meanings - Runes
     'cards.runes.Fehu.name': 'Fehu',
     'cards.runes.Fehu.meaning': 'Reichtum, Wohlstand, neuer finanzieller Anfang',
@@ -495,6 +539,17 @@ const translations: Record<Language, Record<string, string>> = {
     // Basic translations omitted for brevity - keeping only Runes
     'oracle.runes.title': 'Rune Nordiche',
     'oracle.runes.description': 'L\'antica saggezza dei Vichinghi rivela il tuo cammino di guerra e vittoria',
+    
+    // Horoscope daily sections
+    'horoscope.greeting': `Ciao {name}! Ecco il tuo oroscopo giornaliero come {zodiacSign} {zodiacSymbol}`,
+    'horoscope.predictions.title': 'Previsioni del giorno:',
+    'horoscope.mood.today': 'Il tuo umore oggi: {mood}',
+    'horoscope.mood.energy': 'Questa energia ti accompagnerà per tutta la giornata. Approfittane per fare cose che ti fanno stare bene!',
+    'horoscope.assets.title': 'I tuoi vantaggi del giorno:',
+    'horoscope.assets.luckyNumber': '• Numero fortunato: {luckyNumber}',
+    'horoscope.assets.luckyColor': '• Colore fortunato: {luckyColor}',
+    'horoscope.compatibility': 'Compatibilità: Andrai particolarmente d\'accordo con i segni {compatibility} oggi. È il momento ideale per rafforzare le tue relazioni!',
+    'horoscope.message': `{genderText} {name}, come {zodiacSign}, hai questa bella energia che attira cose buone. Fidati delle stelle e della tua intuizione oggi!`,
     
     // Card Names and Meanings - Runes
     'cards.runes.Fehu.name': 'Fehu',

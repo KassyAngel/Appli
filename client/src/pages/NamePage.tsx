@@ -43,6 +43,7 @@ export default function NamePage({ onNext }: NamePageProps) {
       <MysticalButton
         onClick={handleNext}
         disabled={!name.trim()}
+        data-testid="button-next"
       >
         SUIVANT
       </MysticalButton>

@@ -1,4 +1,3 @@
-import StarsBackground from '@/components/StarsBackground';
 import MysticalButton from '@/components/MysticalButton';
 
 interface LandingPageProps {
@@ -8,7 +7,6 @@ interface LandingPageProps {
 export default function LandingPage({ onEnter }: LandingPageProps) {
   return (
     <div className="landing-page min-h-screen flex flex-col justify-center items-center text-center p-5 relative">
-      <StarsBackground />
       
       <div className="relative z-10">
         <h1 className="mystical-title text-6xl md:text-8xl font-bold font-serif mb-8 text-[#ffd700] drop-shadow-2xl">

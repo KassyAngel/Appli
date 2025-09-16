@@ -1486,9 +1486,104 @@ const translations: Record<Language, Record<string, string>> = {
     'landing.subtitle': 'Entdecken Sie die Geheimnisse Ihres Schicksals durch Karten, Sterne und alte Weisheit',
     'landing.enter': 'EINTRETEN',
     
-    // Basic translations omitted for brevity - keeping only Runes
+    // Name Page
+    'name.title': 'Vorname',
+    'name.subtitle': 'Wie möchten Sie genannt werden? Geben Sie Ihren Namen oder Spitznamen ein',
+    'name.placeholder': 'Namen eingeben',
+    'name.next': 'WEITER',
+    
+    // Date Page
+    'date.title': 'Geburtsdatum',
+    'date.subtitle': 'Enthüllen Sie Ihr astrologisches Zeichen für eine personalisierte Wahrsagung',
+    'date.day': 'Tag',
+    'date.month': 'Monat',
+    'date.year': 'Jahr',
+    'date.next': 'WEITER',
+    'date.months.1': 'Januar',
+    'date.months.2': 'Februar',
+    'date.months.3': 'März',
+    'date.months.4': 'April',
+    'date.months.5': 'Mai',
+    'date.months.6': 'Juni',
+    'date.months.7': 'Juli',
+    'date.months.8': 'August',
+    'date.months.9': 'September',
+    'date.months.10': 'Oktober',
+    'date.months.11': 'November',
+    'date.months.12': 'Dezember',
+    
+    // Gender Page
+    'gender.title': 'Geschlecht',
+    'gender.subtitle': 'Geben Sie Ihr Geschlecht ein, um der KI Kontext zu geben',
+    'gender.male': 'Männlich',
+    'gender.female': 'Weiblich',
+    'gender.other': 'Andere',
+    'gender.next': 'BEGINNEN',
+    'gender.back': 'ZURÜCK',
+    
+    // Oracle Selection
+    'oracle.welcome': 'Willkommen {name}!',
+    'oracle.subtitle': 'Entdecken Sie die Geheimnisse Ihres Schicksals',
+    'oracle.daily.title': 'Tagesziehung',
+    'oracle.daily.description': 'Eine Karte, die Sie heute führt und inspiriert',
+    'oracle.horoscope.title': 'Tageshoroskop',
+    'oracle.horoscope.description': 'Entdecken Sie, was Ihnen die Sterne heute nach Ihrem Zeichen bescheren',
+    'oracle.tarot.title': 'Tarot von Marseille',
+    'oracle.tarot.description': 'Die 22 großen Arkane enthüllen die großen Ereignisse Ihres Lebens',
+    'oracle.angels.title': 'Engel-Orakel',
+    'oracle.angels.description': 'Verbinden Sie sich mit Ihren Engelsführern, um ihre Botschaften der Liebe zu empfangen',
     'oracle.runes.title': 'Nordische Runen',
     'oracle.runes.description': 'Die alte Weisheit der Wikinger offenbart Ihren Weg des Krieges und des Sieges',
+    'oracle.back': 'ZURÜCK',
+    'oracle.home': 'Startseite',
+    
+    // Card Game
+    'cardgame.back': 'Zurück',
+    'cardgame.daily.instruction': 'Wählen Sie 1 Karte für Ihren Tagesrat',
+    'cardgame.reading.instruction': 'Wählen Sie 3 Karten für Ihre Vergangenheit-Gegenwart-Zukunft Lesung',
+    'cardgame.selected': 'Ausgewählte Karten: {current}/{max}',
+    'cardgame.reveal': 'KARTEN ENTHÜLLEN',
+    
+    // Revelation Page
+    'revelation.positions.daily': 'Tagesrat',
+    'revelation.positions.past': 'Vergangenheit',
+    'revelation.positions.present': 'Gegenwart',
+    'revelation.positions.future': 'Zukunft',
+    'revelation.summary.title': 'Ihre personalisierte Interpretation',
+    'revelation.newConsultation': 'Neue Beratung',
+    'revelation.title.daily': 'Ihr Tagesrat',
+    'revelation.title.reading': 'Ihre Lesung - {oracle}',
+    'revelation.instruction.daily': 'Klicken Sie auf Ihre Karte, um die Botschaft des Tages zu enthüllen',
+    'revelation.instruction.reading': 'Klicken Sie auf jede Karte, um Ihr Schicksal zu enthüllen',
+    'revelation.flipCard.reveal': 'Berühren zum Enthüllen',
+    
+    // Interpretation Templates
+    'interpretation.gender.femme': 'Meine Liebe',
+    'interpretation.gender.homme': 'Mein Lieber',
+    'interpretation.gender.autre': 'Liebe Seele',
+    'interpretation.daily.greeting': 'Hallo {name}! Hier ist dein Rat für diesen schönen Tag.',
+    'interpretation.daily.zodiac': 'Als {zodiacSign} ',
+    'interpretation.daily.cardMessage': 'hat die Karte "{cardName}" heute eine besondere Energie für dich.',
+    'interpretation.daily.wisdom': 'Als {zodiacSign} hast du die nötige Weisheit, um diesen Rat gut zu nutzen. Vertraue auf deinen Instinkt und lass diese positive Energie deine heutigen Handlungen leiten.',
+    'interpretation.daily.closing': 'Schönen Tag {genderText} {name}, und mögen die Sterne deinen Weg erhellen!',
+    'interpretation.tarot.greeting': 'Hallo {name}! Also, deine Tarot-Lesung sagt mir interessante Dinge.',
+    'interpretation.tarot.past': '{cardName} in deiner Vergangenheit zeigt, dass du Momente erlebt hast, die dich wirklich haben wachsen lassen. Es war nicht immer einfach, aber es hat dich stärker gemacht.',
+    'interpretation.tarot.present': 'Im Moment beeinflusst {cardName} dein Leben auf positive Weise. Du befindest dich in einer Zeit, in der sich die Dinge bewegen, und das ist ein gutes Zeichen für die Zukunft.',
+    'interpretation.tarot.future': 'Für deine Zukunft kündigt {cardName} schöne Dinge an! Du kannst glückliche Veränderungen erwarten, die dir Zufriedenheit bringen werden.',
+    'interpretation.tarot.advice': 'Mein Rat: {name}, mit deinem Charakter als {zodiacSign}, vertraue auf deinen Instinkt. Du hast alles, was du zum Erfolg brauchst!',
+    'interpretation.angels.greeting': 'Hallo {name}! Die Engel haben liebevolle Botschaften für dich.',
+    'interpretation.angels.past': '{cardName} sagt mir, dass du selbst in deinen schwierigen Momenten beschützt warst. Deine Führer waren da, auch wenn du es nicht immer gespürt hast.',
+    'interpretation.angels.present': 'Im Moment strahlt {cardName} um dich herum. Diese sanfte und wohlwollende Energie hilft dir, die Dinge von der positiven Seite zu sehen und optimistisch zu bleiben.',
+    'interpretation.angels.future': 'Für deine Zukunft bringt dir {cardName} viele Segnungen! Erwarte unerwartete Hilfe und Momente reiner Freude.',
+    'interpretation.angels.message': 'Botschaft der Engel: {name}, deine Natur als {zodiacSign} zieht natürlich gute Schwingungen an. Halte dein Herz weiterhin offen, Wunder geschehen!',
+    'interpretation.runes.greeting': 'Hallo {name}! Die alten Runen sprechen von deiner inneren Stärke.',
+    'interpretation.runes.past': '{cardName} zeigt, dass du Charakter hast und dich nicht unterkriegen lässt. Deine Vorfahren wären stolz auf dich!',
+    'interpretation.runes.present': 'Im Moment begleitet dich {cardName} mit ihrer alten Weisheit. Diese Rune gibt dir den nötigen Mut, um dem zu begegnen, was dich erwartet.',
+    'interpretation.runes.future': 'Deine Zukunft mit {cardName} sieht siegreich aus! Du wirst deine Herausforderungen überwinden und gestärkt daraus hervorgehen.',
+    'interpretation.runes.advice': 'Rat der Alten: {name}, dein Geist als {zodiacSign} wird dir erlauben, deine Träume zu verwirklichen. Du hast die Kraft der Krieger in dir, also mach weiter!',
+    'interpretation.fallback.zodiac': 'intuitive Person',
+    'interpretation.fallback.angels': 'sanfte Seele',
+    'interpretation.fallback.runes': 'Kämpfer',
     
     // Horoscope daily sections
     'horoscope.greeting': `Hallo {name}! Hier ist Ihr Tageshoroskop als {zodiacSign} {zodiacSymbol}`,
@@ -1861,12 +1956,123 @@ const translations: Record<Language, Record<string, string>> = {
     'landing.subtitle': 'Scopri i misteri del tuo destino attraverso le carte, le stelle e la saggezza antica',
     'landing.enter': 'ENTRARE',
     
-    // Basic translations omitted for brevity - keeping only Runes
+    // Name Page
+    'name.title': 'Nome',
+    'name.subtitle': 'Come vorresti essere chiamato? Inserisci il tuo nome o soprannome',
+    'name.placeholder': 'Inserisci il tuo nome',
+    'name.next': 'AVANTI',
+    
+    // Date Page
+    'date.title': 'Data di Nascita',
+    'date.subtitle': 'Rivela il tuo segno astrologico per una divinazione personalizzata',
+    'date.day': 'Giorno',
+    'date.month': 'Mese',
+    'date.year': 'Anno',
+    'date.next': 'AVANTI',
+    'date.months.1': 'Gennaio',
+    'date.months.2': 'Febbraio',
+    'date.months.3': 'Marzo',
+    'date.months.4': 'Aprile',
+    'date.months.5': 'Maggio',
+    'date.months.6': 'Giugno',
+    'date.months.7': 'Luglio',
+    'date.months.8': 'Agosto',
+    'date.months.9': 'Settembre',
+    'date.months.10': 'Ottobre',
+    'date.months.11': 'Novembre',
+    'date.months.12': 'Dicembre',
+    
+    // Gender Page
+    'gender.title': 'Genere',
+    'gender.subtitle': 'Inserisci il tuo genere per fornire contesto all\'IA',
+    'gender.male': 'Maschile',
+    'gender.female': 'Femminile',
+    'gender.other': 'Altro',
+    'gender.next': 'INIZIARE',
+    'gender.back': 'INDIETRO',
+    
+    // Oracle Selection
+    'oracle.welcome': 'Benvenuto {name}!',
+    'oracle.subtitle': 'Scopri i segreti del tuo destino',
+    'oracle.daily.title': 'Carta del Giorno',
+    'oracle.daily.description': 'Una carta per guidarti e ispirarti oggi',
+    'oracle.horoscope.title': 'Oroscopo del Giorno',
+    'oracle.horoscope.description': 'Scopri cosa ti riservano le stelle oggi secondo il tuo segno',
+    'oracle.tarot.title': 'Tarocchi di Marsiglia',
+    'oracle.tarot.description': 'I 22 arcani maggiori rivelano i grandi eventi della tua vita',
+    'oracle.angels.title': 'Oracolo degli Angeli',
+    'oracle.angels.description': 'Connettiti con le tue guide angeliche per ricevere i loro messaggi d\'amore',
     'oracle.runes.title': 'Rune Nordiche',
     'oracle.runes.description': 'L\'antica saggezza dei Vichinghi rivela il tuo cammino di guerra e vittoria',
+    'oracle.back': 'INDIETRO',
+    'oracle.home': 'Home',
+    
+    // Card Game
+    'cardgame.back': 'Indietro',
+    'cardgame.daily.instruction': 'Scegli 1 carta per il tuo consiglio del giorno',
+    'cardgame.reading.instruction': 'Scegli 3 carte per la tua lettura passato-presente-futuro',
+    'cardgame.selected': 'Carte selezionate: {current}/{max}',
+    'cardgame.reveal': 'RIVELA LE CARTE',
+    
+    // Revelation Page
+    'revelation.positions.daily': 'Consiglio del Giorno',
+    'revelation.positions.past': 'Passato',
+    'revelation.positions.present': 'Presente',
+    'revelation.positions.future': 'Futuro',
+    'revelation.summary.title': 'La Tua Interpretazione Personalizzata',
+    'revelation.newConsultation': 'Nuova consultazione',
+    'revelation.title.daily': 'Il Tuo Consiglio del Giorno',
+    'revelation.title.reading': 'La Tua Lettura - {oracle}',
+    'revelation.instruction.daily': 'Clicca sulla tua carta per rivelare il messaggio del giorno',
+    'revelation.instruction.reading': 'Clicca su ogni carta per rivelare il tuo destino',
+    'revelation.flipCard.reveal': 'Tocca per rivelare',
+    
+    // Interpretation Templates
+    'interpretation.gender.femme': 'Mia cara',
+    'interpretation.gender.homme': 'Mio caro',
+    'interpretation.gender.autre': 'Cara anima',
+    'interpretation.daily.greeting': 'Ciao {name}! Ecco il tuo consiglio per questa bella giornata.',
+    'interpretation.daily.zodiac': 'Come {zodiacSign}, ',
+    'interpretation.daily.cardMessage': 'la carta "{cardName}" ha un\'energia speciale per te oggi.',
+    'interpretation.daily.wisdom': 'Come {zodiacSign}, hai la saggezza necessaria per usare bene questo consiglio. Fidati del tuo istinto e lascia che questa energia positiva guidi le tue azioni di oggi.',
+    'interpretation.daily.closing': 'Buona giornata {genderText} {name}, e che le stelle illuminino il tuo cammino!',
+    'interpretation.tarot.greeting': 'Ciao {name}! Allora, la tua lettura di Tarot mi dice cose interessanti.',
+    'interpretation.tarot.past': '{cardName} nel tuo passato mostra che hai vissuto momenti che ti hanno davvero fatto crescere. Non è sempre stato facile, ma ti ha reso più forte.',
+    'interpretation.tarot.present': 'In questo momento, {cardName} influenza la tua vita in modo positivo. Sei in un periodo in cui le cose si muovono, ed è un buon segno per il futuro.',
+    'interpretation.tarot.future': 'Per il tuo futuro, {cardName} annuncia cose belle! Puoi aspettarti cambiamenti felici che ti porteranno soddisfazione.',
+    'interpretation.tarot.advice': 'Il mio consiglio: {name}, con il tuo carattere da {zodiacSign}, fidati del tuo istinto. Hai tutto quello che serve per riuscire!',
+    'interpretation.angels.greeting': 'Ciao {name}! Gli angeli hanno messaggi pieni d\'amore per te.',
+    'interpretation.angels.past': '{cardName} mi dice che anche nei tuoi momenti difficili eri protetto. Le tue guide erano lì, anche se non lo sentivi sempre.',
+    'interpretation.angels.present': 'In questo momento, {cardName} brilla intorno a te. Questa energia dolce e benevola ti aiuta a vedere le cose dal lato positivo e a rimanere ottimista.',
+    'interpretation.angels.future': 'Per il tuo futuro, {cardName} ti porta tante benedizioni! Aspettati di ricevere aiuto inaspettato e momenti di pura gioia.',
+    'interpretation.angels.message': 'Messaggio degli angeli: {name}, la tua natura da {zodiacSign} attira naturalmente le buone vibrazioni. Continua a tenere il cuore aperto, i miracoli accadono!',
+    'interpretation.runes.greeting': 'Ciao {name}! Le antiche rune parlano della tua forza interiore.',
+    'interpretation.runes.past': '{cardName} mostra che hai carattere e non ti lasci calpestare. I tuoi antenati sarebbero orgogliosi di te!',
+    'interpretation.runes.present': 'In questo momento, {cardName} ti accompagna con la sua saggezza ancestrale. Questa runa ti dà il coraggio necessario per affrontare ciò che ti aspetta.',
+    'interpretation.runes.future': 'Il tuo futuro con {cardName} si presenta vittorioso! Supererai le tue sfide e ne uscirai più forte.',
+    'interpretation.runes.advice': 'Consiglio degli antichi: {name}, il tuo spirito da {zodiacSign} ti permetterà di realizzare i tuoi sogni. Hai la forza dei guerrieri in te, quindi vai!',
+    'interpretation.fallback.zodiac': 'persona intuitiva',
+    'interpretation.fallback.angels': 'anima dolce',
+    'interpretation.fallback.runes': 'combattente',
     
     // Horoscope daily sections
     'horoscope.greeting': `Ciao {name}! Ecco il tuo oroscopo giornaliero come {zodiacSign} {zodiacSymbol}`,
+    
+    // Horoscope
+    'horoscope.title': 'Oroscopo del Giorno',
+    'horoscope.predictions': 'Le Tue Previsioni Astrali',
+    'horoscope.retry': 'Riprova',
+    'horoscope.home': 'Home',
+    'horoscope.newConsultation': 'Nuova consultazione',
+    'horoscope.error': 'Spiacente, impossibile recuperare il tuo oroscopo del giorno.',
+    'horoscope.loading': 'Le stelle rivelano le tue previsioni...',
+    'horoscope.noSign': 'Spiacente, abbiamo bisogno del tuo segno astrologico per mostrare il tuo oroscopo.',
+    
+    // Common
+    'common.back': 'Indietro',
+    'common.home': 'Casa',
+    'common.language': 'Lingua',
+    
     'horoscope.predictions.title': 'Previsioni del giorno:',
     'horoscope.mood.today': 'Il tuo umore oggi: {mood}',
     'horoscope.mood.energy': 'Questa energia ti accompagnerà per tutta la giornata. Approfittane per fare cose che ti fanno stare bene!',
@@ -2222,12 +2428,7 @@ const translations: Record<Language, Record<string, string>> = {
     'horoscope.data.compatibility.Sagittaire, Bélier': 'Sagittario, Ariete',
     'horoscope.data.compatibility.Lion, Gémeaux': 'Leone, Gemelli',
     'horoscope.data.compatibility.Capricorne, Taureau': 'Capricorno, Toro',
-    'horoscope.data.compatibility.Vierge, Cancer': 'Vergine, Cancro',
-
-    // Common
-    'common.back': 'Indietro',
-    'common.home': 'Casa',
-    'common.language': 'Lingua'
+    'horoscope.data.compatibility.Vierge, Cancer': 'Vergine, Cancro'
   }
 };
 

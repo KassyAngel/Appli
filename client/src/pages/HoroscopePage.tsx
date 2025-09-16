@@ -38,6 +38,131 @@ const signMapping: Record<string, string> = {
   'Poissons': 'pisces'
 };
 
+// Mapping inverse pour traduire les données d'horoscope du serveur
+const createHoroscopeDataMapping = () => {
+  // Descriptions par signe (dans l'ordre du serveur)
+  const descriptions: Record<string, string[]> = {
+    aries: [
+      "Votre énergie débordante attire toutes les bonnes opportunités aujourd'hui. C'est le moment de foncer vers vos objectifs avec confiance.",
+      "Mars vous donne un courage extraordinaire pour surmonter tous les obstacles. Vos initiatives seront couronnées de succès.",
+      "Votre charisme naturel ouvre toutes les portes aujourd'hui. N'hésitez pas à prendre les devants dans vos projets."
+    ],
+    taurus: [
+      "La stabilité que vous recherchez se manifeste enfin dans votre vie. Profitez de cette période de sérénité pour savourer les plaisirs simples.",
+      "Vénus vous apporte douceur et harmonie dans vos relations. C'est un jour parfait pour cultiver l'amour et l'amitié.",
+      "Votre patience et votre persévérance portent leurs fruits. Les résultats de vos efforts passés se concrétisent aujourd'hui."
+    ],
+    gemini: [
+      "Votre curiosité naturelle vous mène vers de merveilleuses découvertes. Restez ouvert aux nouvelles rencontres et aux idées innovantes.",
+      "Mercure stimule votre intelligence et votre créativité. C'est le jour idéal pour communiquer, écrire ou apprendre quelque chose de nouveau.",
+      "Votre adaptabilité est votre plus grand atout aujourd'hui. Embrassez les changements avec enthousiasme."
+    ],
+    cancer: [
+      "Votre intuition est particulièrement développée aujourd'hui. Suivez votre cœur, il vous guidera vers les bonnes décisions.",
+      "La Lune illumine votre sensibilité et renforce vos liens familiaux. C'est un moment privilégié pour exprimer vos sentiments.",
+      "Votre bienveillance naturelle attire les confidences et renforce vos amitiés. Vous êtes un refuge pour ceux qui vous entourent."
+    ],
+    leo: [
+      "Votre rayonnement naturel éblouit votre entourage. C'est votre moment de gloire, profitez-en pour briller de mille feux.",
+      "Le Soleil vous donne une confiance inébranlable. Vos projets créatifs et vos initiatives personnelles sont favorisés.",
+      "Votre générosité et votre chaleur humaine vous valent l'admiration de tous. Vous inspirez et motivez ceux qui vous entourent."
+    ],
+    virgo: [
+      "Votre perfectionnisme et votre attention aux détails vous mènent vers l'excellence. Chaque effort sera récompensé.",
+      "Mercure affine votre sens critique et votre capacité d'analyse. C'est le moment idéal pour organiser et planifier vos projets.",
+      "Votre serviabilité et votre dévouement touchent profondément votre entourage. Vos conseils sont précieux et recherchés."
+    ],
+    libra: [
+      "Vénus vous inspire l'harmonie et la beauté dans tous vos projets. C'est un jour parfait pour cultiver l'art et l'esthétique.",
+      "Votre diplomatie naturelle résout tous les conflits avec élégance. Vous êtes un médiateur né et apprécié de tous.",
+      "L'équilibre que vous recherchez se manifeste dans tous les domaines de votre vie. Savourez cette période de sérénité."
+    ],
+    scorpio: [
+      "Votre intensité et votre magnétisme attirent les opportunités exceptionnelles. Plongez dans vos passions avec détermination.",
+      "Pluton transforme votre vie de manière positive. Embrassez les changements profonds qui s'offrent à vous.",
+      "Votre intuition perçante révèle des vérités cachées. Utilisez cette clairvoyance pour prendre les bonnes décisions."
+    ],
+    sagittarius: [
+      "Jupiter élargit vos horizons et vous ouvre de nouveaux chemins. C'est le moment idéal pour voyager ou explorer de nouvelles philosophies.",
+      "Votre optimisme contagieux inspire et motive votre entourage. Votre vision positive attire la chance et le succès.",
+      "Votre soif d'aventure vous mène vers des expériences enrichissantes. Osez sortir de votre zone de confort."
+    ],
+    capricorn: [
+      "Saturne récompense votre patience et votre travail acharné. Vos efforts passés portent enfin leurs fruits de manière spectaculaire.",
+      "Votre sens des responsabilités et votre maturité vous valent le respect et la reconnaissance. Vous inspirez confiance.",
+      "Votre détermination inébranlable vous mène vers vos objectifs les plus ambitieux. Rien ne peut arrêter votre ascension."
+    ],
+    aquarius: [
+      "Uranus stimule votre originalité et votre innovation. Vos idées révolutionnaires changent positivement votre environnement.",
+      "Votre vision futuriste et votre humanisme vous positionnent comme un leader visionnaire. Vous inspirez le progrès.",
+      "Votre indépendance d'esprit vous libère des conventions limitantes. Suivez votre voie unique avec confiance."
+    ],
+    pisces: [
+      "Neptune exalte votre sensibilité artistique et votre compassion. Votre créativité touche profondément ceux qui vous entourent.",
+      "Votre empathie naturelle vous connecte aux émotions des autres. Vous êtes un guérisseur né avec un don précieux.",
+      "Votre intuition vous guide vers des révélations spirituelles importantes. Faites confiance à votre sagesse intérieure."
+    ]
+  };
+
+  return { descriptions };
+};
+
+// Fonction pour traduire les données d'horoscope reçues du serveur
+const translateHoroscopeData = (horoscope: HoroscopeData, sign: string, t: (key: string) => string) => {
+  const { descriptions } = createHoroscopeDataMapping();
+  
+  // Fonction pour trouver l'index d'une description
+  const findDescriptionIndex = (frenchText: string, sign: string): number => {
+    if (descriptions[sign]) {
+      return descriptions[sign].findIndex(desc => desc === frenchText);
+    }
+    return -1;
+  };
+
+  // Traduire la description
+  const translateDescription = (frenchDescription: string): string => {
+    const descIndex = findDescriptionIndex(frenchDescription, sign);
+    if (descIndex !== -1) {
+      const key = `horoscope.data.descriptions.${sign}.${descIndex}`;
+      return t(key);
+    }
+    return frenchDescription; // Fallback vers le texte français si traduction non trouvée
+  };
+
+  // Traduire l'humeur
+  const translateMood = (frenchMood: string): string => {
+    const key = `horoscope.data.moods.${frenchMood}`;
+    return t(key) !== key ? t(key) : frenchMood; // Fallback si clé non trouvée
+  };
+
+  // Traduire la couleur
+  const translateColor = (frenchColor: string): string => {
+    const key = `horoscope.data.colors.${frenchColor}`;
+    return t(key) !== key ? t(key) : frenchColor; // Fallback si clé non trouvée
+  };
+
+  // Traduire la compatibilité
+  const translateCompatibility = (frenchCompatibility: string): string => {
+    const key = `horoscope.data.compatibility.${frenchCompatibility}`;
+    return t(key) !== key ? t(key) : frenchCompatibility; // Fallback si clé non trouvée
+  };
+
+  // Traduire les dates du signe
+  const translateDate = (sign: string): string => {
+    const key = `horoscope.data.dates.${sign}`;
+    return t(key) !== key ? t(key) : horoscope.date; // Fallback vers la date du serveur
+  };
+
+  return {
+    ...horoscope,
+    description: translateDescription(horoscope.description),
+    mood: translateMood(horoscope.mood),
+    luckyColor: translateColor(horoscope.luckyColor),
+    compatibility: translateCompatibility(horoscope.compatibility),
+    date: translateDate(sign)
+  };
+};
+
 export default function HoroscopePage({ user, onBack, onHome }: HoroscopePageProps) {
   const [showInterpretation, setShowInterpretation] = useState(false);
   const { t } = useLanguage();
@@ -70,6 +195,9 @@ export default function HoroscopePage({ user, onBack, onHome }: HoroscopePagePro
   const generateInterpretation = (): string => {
     if (!horoscope || !user.zodiacSign) return '';
 
+    // Traduire les données d'horoscope reçues du serveur
+    const translatedHoroscope = translateHoroscopeData(horoscope, englishSign, t);
+
     const genderText = t(`interpretation.gender.${user.gender || 'autre'}`);
     
     const greeting = t('horoscope.greeting', {
@@ -79,12 +207,12 @@ export default function HoroscopePage({ user, onBack, onHome }: HoroscopePagePro
     });
     
     const predictionsTitle = t('horoscope.predictions.title');
-    const moodToday = t('horoscope.mood.today', { mood: horoscope.mood });
+    const moodToday = t('horoscope.mood.today', { mood: translatedHoroscope.mood });
     const moodEnergy = t('horoscope.mood.energy');
     const assetsTitle = t('horoscope.assets.title');
-    const luckyNumber = t('horoscope.assets.luckyNumber', { luckyNumber: horoscope.luckyNumber });
-    const luckyColor = t('horoscope.assets.luckyColor', { luckyColor: horoscope.luckyColor });
-    const compatibility = t('horoscope.compatibility', { compatibility: horoscope.compatibility });
+    const luckyNumber = t('horoscope.assets.luckyNumber', { luckyNumber: translatedHoroscope.luckyNumber });
+    const luckyColor = t('horoscope.assets.luckyColor', { luckyColor: translatedHoroscope.luckyColor });
+    const compatibility = t('horoscope.compatibility', { compatibility: translatedHoroscope.compatibility });
     const finalMessage = t('horoscope.message', {
       genderText,
       name: user.name,
@@ -94,7 +222,7 @@ export default function HoroscopePage({ user, onBack, onHome }: HoroscopePagePro
     return `${greeting}
 
 ${predictionsTitle}
-${horoscope.description}
+${translatedHoroscope.description}
 
 ${moodToday}
 ${moodEnergy}
@@ -136,7 +264,7 @@ ${finalMessage}`;
             {user.zodiacSign.name}
           </h2>
           <p className="text-[#b19cd9] text-lg italic">
-            {horoscope?.date}
+            {horoscope ? translateHoroscopeData(horoscope, englishSign, t).date : ''}
           </p>
         </div>
       </div>
@@ -165,7 +293,7 @@ ${finalMessage}`;
 
       {horoscope && (
         <SummaryCard
-          title={t('horoscope.predictions')}
+          title={t('horoscope.predictions.title')}
           content={generateInterpretation()}
           isVisible={showInterpretation}
         />

@@ -1944,6 +1944,16 @@ const translations: Record<Language, Record<string, string>> = {
     'horoscope.data.compatibility.Capricorne, Taureau': 'Steinbock, Stier',
     'horoscope.data.compatibility.Vierge, Cancer': 'Jungfrau, Krebs',
 
+    // Horoscope
+    'horoscope.title': 'Tageshoroskop',
+    'horoscope.predictions': 'Ihre Astralvorhersagen',
+    'horoscope.retry': 'Erneut versuchen',
+    'horoscope.home': 'Startseite',
+    'horoscope.newConsultation': 'Neue Beratung',
+    'horoscope.error': 'Entschuldigung, Ihr Tageshoroskop konnte nicht abgerufen werden.',
+    'horoscope.loading': 'Die Sterne enthüllen Ihre Vorhersagen...',
+    'horoscope.noSign': 'Entschuldigung, wir brauchen Ihr astrologisches Zeichen, um Ihr Horoskop anzuzeigen.',
+
     // Common
     'common.back': 'Zurück',
     'common.home': 'Startseite',

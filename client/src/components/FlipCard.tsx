@@ -49,8 +49,8 @@ export default function FlipCard({
       <div className="flip-card w-44 h-64 perspective-1000 mx-auto mb-8 relative">
         <div 
           className={cn(
-            'flip-card-inner relative w-full h-full text-center transition-transform duration-700 transform-preserve-3d cursor-pointer',
-            isFlipped && 'rotate-y-180'
+            'flip-card-inner relative w-full h-full text-center transition-transform duration-700 transform-preserve-3d',
+            isFlipped ? 'rotate-y-180 pointer-events-none' : 'cursor-pointer'
           )}
           onClick={handleFlip}
           data-testid={`flip-card-${position.toLowerCase()}`}

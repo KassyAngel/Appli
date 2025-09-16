@@ -119,14 +119,9 @@ Conseil des anciens : ${user.name}, ton esprit de ${user.zodiacSign ? user.zodia
       />
 
       <div className="revelation-controls text-center mt-10">
-        <div className="flex gap-4 justify-center flex-wrap">
-          <MysticalButton variant="secondary" onClick={onBack}>
-            ← Nouvelle consultation
-          </MysticalButton>
-          <MysticalButton onClick={onHome}>
-            🏠 Accueil
-          </MysticalButton>
-        </div>
+        <MysticalButton variant="secondary" onClick={onBack}>
+          ← Nouvelle consultation
+        </MysticalButton>
       </div>
     </div>
   );

@@ -317,7 +317,27 @@
 }
 
 /* Désactiver l'effet de survol pour les cartes retournées */
+.mystical-card-flipped {
+  border-color: #ffd700 !important;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.5) !important;
+}
+
 .mystical-card-flipped:hover {
+  transform: none !important;
+  border-color: #ffd700 !important;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.5) !important;
+}
+
+/* Désactiver complètement les interactions pour les cartes flippées */
+.flip-card-inner.rotate-y-180 {
+  pointer-events: none !important;
+}
+
+.flip-card-inner.rotate-y-180 .mystical-card {
+  cursor: default !important;
+}
+
+.flip-card-inner.rotate-y-180 .mystical-card:hover {
   transform: none !important;
   border-color: #ffd700 !important;
   box-shadow: 0 0 25px rgba(255, 215, 0, 0.5) !important;

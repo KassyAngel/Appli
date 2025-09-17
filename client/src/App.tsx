@@ -1,3 +1,5 @@
+import LegalMenu from "./components/LegalMenu";
+
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -22,6 +24,7 @@ function App() {
       <LanguageProvider>
         <TooltipProvider>
           <div className="dark">
+            <LegalMenu />
             <Toaster />
             <Router />
           </div>

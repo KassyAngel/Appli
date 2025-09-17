@@ -17,6 +17,7 @@ const translations: Record<Language, Record<string, string>> = {
     'landing.title': 'CartoMystik',
     'landing.subtitle': 'Découvrez les mystères de votre destinée à travers les cartes, les astres et la sagesse ancienne',
     'landing.enter': 'ENTRER',
+    'landing.ads.support': 'Les publicités nous aident à garder l\'application gratuite',
     
     // Name Page
     'name.title': 'Prénom',
@@ -511,6 +512,7 @@ const translations: Record<Language, Record<string, string>> = {
     'landing.title': 'CartoMystik',
     'landing.subtitle': 'Discover the mysteries of your destiny through cards, stars and ancient wisdom',
     'landing.enter': 'ENTER',
+    'landing.ads.support': 'Ads help us keep the app free',
     
     // Name Page
     'name.title': 'First Name',
@@ -1005,6 +1007,7 @@ const translations: Record<Language, Record<string, string>> = {
     'landing.title': 'CartoMystik',
     'landing.subtitle': 'Descubre los misterios de tu destino a través de las cartas, las estrellas y la sabiduría ancestral',
     'landing.enter': 'ENTRAR',
+    'landing.ads.support': 'Los anuncios nos ayudan a mantener la aplicación gratuita',
     
     // Name Page
     'name.title': 'Nombre',
@@ -1485,6 +1488,7 @@ const translations: Record<Language, Record<string, string>> = {
     'landing.title': 'CartoMystik',
     'landing.subtitle': 'Entdecken Sie die Geheimnisse Ihres Schicksals durch Karten, Sterne und alte Weisheit',
     'landing.enter': 'EINTRETEN',
+    'landing.ads.support': 'Werbung hilft uns, die App kostenlos zu halten',
     
     // Name Page
     'name.title': 'Vorname',
@@ -1965,6 +1969,7 @@ const translations: Record<Language, Record<string, string>> = {
     'landing.title': 'CartoMystik',
     'landing.subtitle': 'Scopri i misteri del tuo destino attraverso le carte, le stelle e la saggezza antica',
     'landing.enter': 'ENTRARE',
+    'landing.ads.support': 'Gli annunci ci aiutano a mantenere l\'app gratuita',
     
     // Name Page
     'name.title': 'Nome',

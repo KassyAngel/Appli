@@ -240,6 +240,29 @@
  * need to be distinguished from eachother visually.
  */
 /* Mystical animations and effects */
+.mystical-bg-icon {
+  animation: mystical-float 6s ease-in-out infinite, mystical-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes mystical-float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(0deg); }
+  33% { transform: translate(-50%, -50%) translateY(-10px) rotate(2deg); }
+  66% { transform: translate(-50%, -50%) translateY(5px) rotate(-1deg); }
+}
+
+@keyframes mystical-glow {
+  0% { filter: blur(1px) brightness(0.8); }
+  100% { filter: blur(0.5px) brightness(1.2); }
+}
+
+.ads-support-text {
+  background: linear-gradient(45deg, #b19cd9, #8a2be2, #9370db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 10px rgba(177, 156, 217, 0.3);
+}
+
 .stars {
   position: fixed;
   top: 0;

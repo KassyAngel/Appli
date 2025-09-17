@@ -31,8 +31,8 @@ export default function RevelationPage({
     return cardName
       .replace(/\s+/g, '') // Remove all spaces
       .replace(/'/g, '') // Remove apostrophes
-      .replace(/'/g, '') // Remove smart quotes
-      .replace(/-/g, ''); // Remove hyphens
+      .replace(/'/g, ''); // Remove smart quotes
+      // Note: Keep hyphens for cards like "Lâcher-prise"
   };
 
   const isDailyReading = oracleType === 'daily';

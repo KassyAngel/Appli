@@ -99,10 +99,11 @@ export default function RevelationPage({
       const fallbackZodiac = zodiacName || t('interpretation.fallback.runes');
       
       const paragraphs = [
-        t('interpretation.runes.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.runes.past', { cardName: pastCard.name, cardMeaning: pastCard.meaning, genderSuffix }),
-        t('interpretation.runes.present', { cardName: presentCard.name, cardMeaning: presentCard.meaning }),
+        t('interpretation.runes.greeting', { name: user.name }),
+        t('interpretation.runes.past', { cardName: pastCard.name, cardMeaning: pastCard.meaning, genderSuffix }),
+        t('interpretation.runes.present', { cardName: presentCard.name, cardMeaning: presentCard.meaning, genderSuffix }),
         t('interpretation.runes.future', { cardName: futureCard.name, cardMeaning: futureCard.meaning, genderSuffix }),
-        t('interpretation.runes.advice', { name: user.name, zodiacSign: fallbackZodiac })
+        t('interpretation.runes.advice', { genderText, name: user.name, zodiacSign: fallbackZodiac })
       ];
       
       return paragraphs.filter(Boolean).join('\n\n');

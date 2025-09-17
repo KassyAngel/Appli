@@ -304,9 +304,6 @@ ${finalMessage}`;
           <MysticalButton variant="secondary" onClick={onBack} data-testid="button-new-consultation">
             {t('horoscope.newConsultation')}
           </MysticalButton>
-          <MysticalButton onClick={onHome} data-testid="button-home">
-            {t('horoscope.home')}
-          </MysticalButton>
         </div>
       </div>
     </div>

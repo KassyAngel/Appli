@@ -91,7 +91,7 @@ export default function RevelationPage({
         t('interpretation.angels.past', { cardName: pastCard.name, cardMeaning: pastCard.meaning, genderSuffix }),
         t('interpretation.angels.present', { cardName: presentCard.name, cardMeaning: presentCard.meaning }),
         t('interpretation.angels.future', { cardName: futureCard.name, cardMeaning: futureCard.meaning }),
-        t('interpretation.angels.message', { name: user.name, zodiacSign: fallbackZodiac })
+        t('interpretation.angels.message', { genderText, name: user.name, zodiacSign: fallbackZodiac, genderSuffix })
       ];
       
       return paragraphs.filter(Boolean).join('\n\n');

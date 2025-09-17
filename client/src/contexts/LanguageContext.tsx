@@ -2452,12 +2452,33 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   const t = (key: string, params?: Record<string, string>) => {
     let translation = translations[language][key] || key;
     
+    // DEBUG: Log initial translation and params
+    if (key.includes('tarot.past') || key.includes('tarot.future') || key.includes('runes.future')) {
+      console.log('DEBUG - Translation key:', key);
+      console.log('DEBUG - Initial translation:', translation);
+      console.log('DEBUG - Params:', params);
+    }
+    
     if (params) {
       Object.entries(params).forEach(([paramKey, paramValue]) => {
         // Use regex with global flag to replace ALL occurrences, not just the first one
         const regex = new RegExp(`\\{${paramKey}\\}`, 'g');
+        const before = translation;
         translation = translation.replace(regex, paramValue || '');
+        
+        // DEBUG: Log each replacement step
+        if (key.includes('tarot.past') || key.includes('tarot.future') || key.includes('runes.future')) {
+          console.log(`DEBUG - Replacing {${paramKey}} with "${paramValue}"`);
+          console.log('DEBUG - Before replacement:', before);
+          console.log('DEBUG - After replacement:', translation);
+          console.log('DEBUG - Regex used:', regex);
+        }
       });
+    }
+    
+    // DEBUG: Log final result
+    if (key.includes('tarot.past') || key.includes('tarot.future') || key.includes('runes.future')) {
+      console.log('DEBUG - Final translation result:', translation);
     }
     
     return translation;

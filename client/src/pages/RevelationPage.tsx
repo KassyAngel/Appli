@@ -76,9 +76,9 @@ export default function RevelationPage({
       const fallbackZodiac = zodiacName || t('interpretation.fallback.zodiac');
       
       const paragraphs = [
-        t('interpretation.tarot.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.tarot.past', { cardName: pastCard.name, genderSuffix }),
-        t('interpretation.tarot.present', { cardName: presentCard.name }),
-        t('interpretation.tarot.future', { cardName: futureCard.name }),
+        t('interpretation.tarot.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.tarot.past', { cardName: pastCard.name, cardMeaning: pastCard.meaning, genderSuffix }),
+        t('interpretation.tarot.present', { cardName: presentCard.name, cardMeaning: presentCard.meaning }),
+        t('interpretation.tarot.future', { cardName: futureCard.name, cardMeaning: futureCard.meaning }),
         t('interpretation.tarot.advice', { name: user.name, zodiacSign: fallbackZodiac })
       ];
       
@@ -87,9 +87,9 @@ export default function RevelationPage({
       const fallbackZodiac = zodiacName || t('interpretation.fallback.angels');
       
       const paragraphs = [
-        t('interpretation.angels.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.angels.past', { cardName: pastCard.name, genderSuffix }),
-        t('interpretation.angels.present', { cardName: presentCard.name }),
-        t('interpretation.angels.future', { cardName: futureCard.name }),
+        t('interpretation.angels.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.angels.past', { cardName: pastCard.name, cardMeaning: pastCard.meaning, genderSuffix }),
+        t('interpretation.angels.present', { cardName: presentCard.name, cardMeaning: presentCard.meaning }),
+        t('interpretation.angels.future', { cardName: futureCard.name, cardMeaning: futureCard.meaning }),
         t('interpretation.angels.message', { name: user.name, zodiacSign: fallbackZodiac })
       ];
       
@@ -98,9 +98,9 @@ export default function RevelationPage({
       const fallbackZodiac = zodiacName || t('interpretation.fallback.runes');
       
       const paragraphs = [
-        t('interpretation.runes.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.runes.past', { cardName: pastCard.name }),
-        t('interpretation.runes.present', { cardName: presentCard.name }),
-        t('interpretation.runes.future', { cardName: futureCard.name, genderSuffix }),
+        t('interpretation.runes.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.runes.past', { cardName: pastCard.name, cardMeaning: pastCard.meaning, genderSuffix }),
+        t('interpretation.runes.present', { cardName: presentCard.name, cardMeaning: presentCard.meaning }),
+        t('interpretation.runes.future', { cardName: futureCard.name, cardMeaning: futureCard.meaning, genderSuffix }),
         t('interpretation.runes.advice', { name: user.name, zodiacSign: fallbackZodiac })
       ];
       

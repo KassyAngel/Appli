@@ -2454,7 +2454,9 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
     
     if (params) {
       Object.entries(params).forEach(([paramKey, paramValue]) => {
-        translation = translation.replace(`{${paramKey}}`, paramValue);
+        // Use regex with global flag to replace ALL occurrences, not just the first one
+        const regex = new RegExp(`\\{${paramKey}\\}`, 'g');
+        translation = translation.replace(regex, paramValue || '');
       });
     }
     

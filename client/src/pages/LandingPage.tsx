@@ -38,16 +38,14 @@ export default function LandingPage({ onEnter }: LandingPageProps) {
         
         <MysticalButton 
           onClick={onEnter}
-          className="text-base sm:text-lg lg:text-xl py-3 sm:py-4 lg:py-6 px-6 sm:px-8 lg:px-12 min-h-12"
+          className="text-base sm:text-lg lg:text-xl py-3 sm:py-4 lg:py-6 px-6 sm:px-8 lg:px-12 min-h-12 mb-6"
           data-testid="button-enter"
         >
           {t('landing.enter')}
         </MysticalButton>
-      </div>
 
-      {/* Phrase publicitaire en bas */}
-      <div className="relative z-10 w-full pb-8">
-        <p className="ads-support-text text-xs sm:text-sm opacity-70 font-serif text-center" data-testid="text-ads-support">
+        {/* Phrase publicitaire directement sous le bouton */}
+        <p className="text-[#b19cd9] text-sm sm:text-base opacity-85 font-serif text-center max-w-md mx-auto leading-relaxed" data-testid="text-ads-support">
           {t('landing.ads.support')}
         </p>
       </div>

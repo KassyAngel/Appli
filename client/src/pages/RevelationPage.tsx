@@ -87,7 +87,8 @@ export default function RevelationPage({
       const fallbackZodiac = zodiacName || t('interpretation.fallback.angels');
       
       const paragraphs = [
-        t('interpretation.angels.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.angels.past', { cardName: pastCard.name, cardMeaning: pastCard.meaning, genderSuffix }),
+        t('interpretation.angels.greeting', { name: user.name }),
+        t('interpretation.angels.past', { cardName: pastCard.name, cardMeaning: pastCard.meaning, genderSuffix }),
         t('interpretation.angels.present', { cardName: presentCard.name, cardMeaning: presentCard.meaning }),
         t('interpretation.angels.future', { cardName: futureCard.name, cardMeaning: futureCard.meaning }),
         t('interpretation.angels.message', { name: user.name, zodiacSign: fallbackZodiac })

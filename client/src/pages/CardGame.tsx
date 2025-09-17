@@ -43,14 +43,14 @@ export default function CardGame({ user, oracle, oracleType, onCardsSelected, on
         </MysticalButton>
       </div>
 
-      <div className="reading-type mb-8">
-        <h2 className="text-[#ffd700] text-3xl md:text-4xl font-bold font-serif mb-4 text-shadow-glow">
+      <div className="reading-type mb-6 sm:mb-8 px-4">
+        <h2 className="text-[#ffd700] text-2xl sm:text-3xl md:text-4xl font-bold font-serif mb-3 sm:mb-4 text-shadow-glow leading-tight">
           {oracle.title}
         </h2>
-        <p className="text-[#b19cd9] text-lg max-w-2xl mx-auto">
+        <p className="text-[#b19cd9] text-base sm:text-lg max-w-2xl mx-auto">
           {oracle.description}
         </p>
-        <p className="text-[#c9a9dd] text-base mt-4">
+        <p className="text-[#c9a9dd] text-sm sm:text-base mt-3 sm:mt-4">
           {oracleType === 'daily' 
             ? t('cardgame.daily.instruction')
             : t('cardgame.reading.instruction')
@@ -58,7 +58,7 @@ export default function CardGame({ user, oracle, oracleType, onCardsSelected, on
         </p>
       </div>
 
-      <div className="cards-grid flex justify-center gap-4 flex-wrap mb-8 px-4">
+      <div className="cards-grid grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3 md:gap-4 justify-items-center mb-6 sm:mb-8 px-4 max-w-6xl mx-auto">
         {oracle.cards.map((_, index) => (
           <TarotCard
             key={index}
@@ -70,8 +70,8 @@ export default function CardGame({ user, oracle, oracleType, onCardsSelected, on
         ))}
       </div>
 
-      <div className="controls">
-        <p className="text-[#b19cd9] mb-4">
+      <div className="controls px-4">
+        <p className="text-[#b19cd9] text-sm sm:text-base mb-4">
           {t('cardgame.selected').replace('{current}', selectedCards.length.toString()).replace('{max}', maxCards.toString())}
         </p>
         <MysticalButton

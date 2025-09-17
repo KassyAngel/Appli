@@ -71,11 +71,11 @@ export default function FlipCard({
 
   return (
     <div className={cn('text-center max-w-xs', className)}>
-      <div className="text-[#ffd700] text-xl font-bold mb-5 font-serif text-shadow-glow">
+      <div className="text-[#ffd700] text-lg sm:text-xl font-bold mb-3 sm:mb-5 font-serif text-shadow-glow">
         {position}
       </div>
       
-      <div className="flip-card w-44 h-64 perspective-1000 mx-auto mb-8 relative">
+      <div className="flip-card w-36 h-52 sm:w-40 sm:h-60 md:w-44 md:h-64 perspective-1000 mx-auto mb-6 sm:mb-8 relative">
         <div 
           className={cn(
             'flip-card-inner relative w-full h-full text-center transition-transform duration-700 transform-preserve-3d',
@@ -88,19 +88,19 @@ export default function FlipCard({
             "flip-card-front absolute w-full h-full backface-hidden rounded-2xl flex items-center justify-center font-bold mystical-card",
             isFlipped && "pointer-events-none"
           )}>
-            <span className="text-sm italic font-light tracking-wide text-white/80">
+            <span className="text-xs sm:text-sm italic font-light tracking-wide text-white/80">
               {t('revelation.flipCard.reveal')}
             </span>
           </div>
           
           <div className={cn(
-            "flip-card-back absolute w-full h-full backface-hidden rounded-2xl flex flex-col items-center justify-center font-bold p-5 mystical-card border-2 border-[#ffd700] rotate-y-180",
+            "flip-card-back absolute w-full h-full backface-hidden rounded-2xl flex flex-col items-center justify-center font-bold p-3 sm:p-4 md:p-5 mystical-card border-2 border-[#ffd700] rotate-y-180 overflow-hidden",
             isFlipped && "mystical-card-flipped"
           )}>
-            <h3 className="text-[#ffd700] text-base font-bold mb-4 text-center font-serif">
+            <h3 className="text-[#ffd700] text-sm sm:text-base font-bold mb-2 sm:mb-4 text-center font-serif leading-tight">
               {getTranslatedCardName()}
             </h3>
-            <div className="text-[#c9a9dd] text-sm leading-relaxed text-center italic">
+            <div className="text-[#c9a9dd] text-xs sm:text-sm leading-relaxed text-center italic overflow-auto">
               {getTranslatedCardMeaning()}
             </div>
           </div>

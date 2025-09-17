@@ -28,8 +28,9 @@ export default function TarotCard({
   return (
     <div
       className={cn(
-        'w-20 h-32 md:w-24 md:h-36 mystical-card rounded-xl cursor-pointer',
-        'flex items-center justify-center text-xs font-bold text-[#ffd700]',
+        'w-20 h-32 sm:w-24 sm:h-36 md:w-28 md:h-40 mystical-card rounded-xl cursor-pointer min-h-12',
+        'touch-manipulation',
+        'flex items-center justify-center text-xs sm:text-sm font-bold text-[#ffd700]',
         'transition-all duration-300',
         isSelectable && 'hover:scale-105',
         isSelected && 'selected scale-105 border-[#ffd700] bg-gradient-to-br from-[#6d4c41] to-[#8d5f47]',

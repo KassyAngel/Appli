@@ -112,14 +112,14 @@ export default function RevelationPage({
 
   return (
     <div className="revelation-page min-h-screen p-5">
-      <div className="revelation-header text-center mb-12">
-        <h1 className="mystical-title text-3xl md:text-5xl font-bold font-serif mb-4">
+      <div className="revelation-header text-center mb-8 sm:mb-12 px-4">
+        <h1 className="mystical-title text-2xl sm:text-3xl md:text-5xl font-bold font-serif mb-3 sm:mb-4 leading-tight">
           {isDailyReading 
             ? t('revelation.title.daily')
             : t('revelation.title.reading', { oracle: oracle.title })
           }
         </h1>
-        <p className="text-[#b19cd9] text-lg italic">
+        <p className="text-[#b19cd9] text-base sm:text-lg italic">
           {isDailyReading 
             ? t('revelation.instruction.daily')
             : t('revelation.instruction.reading')
@@ -127,7 +127,7 @@ export default function RevelationPage({
         </p>
       </div>
 
-      <div className="revelation-cards flex justify-center gap-12 mb-12 flex-wrap">
+      <div className="revelation-cards flex justify-center gap-6 sm:gap-8 md:gap-12 mb-8 sm:mb-12 flex-wrap px-4">
         {selectedCards.map((card, index) => (
           <FlipCard
             key={positions[index]}
@@ -146,7 +146,7 @@ export default function RevelationPage({
         isVisible={showSummary}
       />
 
-      <div className="revelation-controls text-center mt-10">
+      <div className="revelation-controls text-center mt-8 sm:mt-10 px-4">
         <MysticalButton variant="secondary" onClick={onBack}>
           ← {t('revelation.newConsultation')}
         </MysticalButton>

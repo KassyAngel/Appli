@@ -26,6 +26,15 @@ export default function RevelationPage({
   const [showSummary, setShowSummary] = useState(false);
   const { t } = useLanguage();
 
+  // Function to normalize card names for translation keys
+  const normalizeCardName = (cardName: string): string => {
+    return cardName
+      .replace(/\s+/g, '') // Remove all spaces
+      .replace(/'/g, '') // Remove apostrophes
+      .replace(/'/g, '') // Remove smart quotes
+      .replace(/-/g, ''); // Remove hyphens
+  };
+
   const isDailyReading = oracleType === 'daily';
   const positions = isDailyReading 
     ? [t('revelation.positions.daily')] 
@@ -59,7 +68,7 @@ export default function RevelationPage({
       
       const paragraphs = [
         t('interpretation.daily.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.daily.cardMessage', { cardName: dailyCard.name }),
-        t(`cards.daily.${dailyCard.name}.meaning`),
+        t(`cards.daily.${normalizeCardName(dailyCard.name)}.meaning`),
         t('interpretation.daily.wisdom', { zodiacSign: fallbackZodiac }),
         t('interpretation.daily.closing', { genderText, name: user.name })
       ];
@@ -76,9 +85,9 @@ export default function RevelationPage({
       const fallbackZodiac = zodiacName || t('interpretation.fallback.zodiac');
       
       const paragraphs = [
-        t('interpretation.tarot.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.tarot.past', { cardName: pastCard.name, cardMeaning: t(`cards.tarot.${pastCard.name}.meaning`), genderSuffix }),
-        t('interpretation.tarot.present', { cardName: presentCard.name, cardMeaning: t(`cards.tarot.${presentCard.name}.meaning`) }),
-        t('interpretation.tarot.future', { cardName: futureCard.name, cardMeaning: t(`cards.tarot.${futureCard.name}.meaning`) }),
+        t('interpretation.tarot.greeting', { name: user.name }) + ' ' + zodiacText + t('interpretation.tarot.past', { cardName: pastCard.name, cardMeaning: t(`cards.tarot.${normalizeCardName(pastCard.name)}.meaning`), genderSuffix }),
+        t('interpretation.tarot.present', { cardName: presentCard.name, cardMeaning: t(`cards.tarot.${normalizeCardName(presentCard.name)}.meaning`) }),
+        t('interpretation.tarot.future', { cardName: futureCard.name, cardMeaning: t(`cards.tarot.${normalizeCardName(futureCard.name)}.meaning`) }),
         t('interpretation.tarot.advice', { name: user.name, zodiacSign: fallbackZodiac })
       ];
       
@@ -88,9 +97,9 @@ export default function RevelationPage({
       
       const paragraphs = [
         t('interpretation.angels.greeting', { name: user.name }),
-        t('interpretation.angels.past', { cardName: pastCard.name, cardMeaning: t(`cards.angels.${pastCard.name}.meaning`), genderSuffix }),
-        t('interpretation.angels.present', { cardName: presentCard.name, cardMeaning: t(`cards.angels.${presentCard.name}.meaning`) }),
-        t('interpretation.angels.future', { cardName: futureCard.name, cardMeaning: t(`cards.angels.${futureCard.name}.meaning`) }),
+        t('interpretation.angels.past', { cardName: pastCard.name, cardMeaning: t(`cards.angels.${normalizeCardName(pastCard.name)}.meaning`), genderSuffix }),
+        t('interpretation.angels.present', { cardName: presentCard.name, cardMeaning: t(`cards.angels.${normalizeCardName(presentCard.name)}.meaning`) }),
+        t('interpretation.angels.future', { cardName: futureCard.name, cardMeaning: t(`cards.angels.${normalizeCardName(futureCard.name)}.meaning`) }),
         t('interpretation.angels.message', { genderText, name: user.name, zodiacSign: fallbackZodiac, genderSuffix })
       ];
       
@@ -100,9 +109,9 @@ export default function RevelationPage({
       
       const paragraphs = [
         t('interpretation.runes.greeting', { name: user.name, genderSuffix }),
-        t('interpretation.runes.past', { cardName: pastCard.name, cardMeaning: t(`cards.runes.${pastCard.name}.meaning`), genderSuffix }),
-        t('interpretation.runes.present', { cardName: presentCard.name, cardMeaning: t(`cards.runes.${presentCard.name}.meaning`), genderSuffix }),
-        t('interpretation.runes.future', { cardName: futureCard.name, cardMeaning: t(`cards.runes.${futureCard.name}.meaning`), genderSuffix }),
+        t('interpretation.runes.past', { cardName: pastCard.name, cardMeaning: t(`cards.runes.${normalizeCardName(pastCard.name)}.meaning`), genderSuffix }),
+        t('interpretation.runes.present', { cardName: presentCard.name, cardMeaning: t(`cards.runes.${normalizeCardName(presentCard.name)}.meaning`), genderSuffix }),
+        t('interpretation.runes.future', { cardName: futureCard.name, cardMeaning: t(`cards.runes.${normalizeCardName(futureCard.name)}.meaning`), genderSuffix }),
         t('interpretation.runes.advice', { genderText, name: user.name, zodiacSign: fallbackZodiac, genderSuffix })
       ];
       
